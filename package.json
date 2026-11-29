@@ -1,0 +1,12 @@
+{
+  "name": "earthmai-foundation-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Earthmai Foundation website with Razorpay donation API (Vercel serverless functions in /api)",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "razorpay": "^2.9.4"
+  }
+}
