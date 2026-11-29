@@ -1,0 +1,12 @@
+# Secrets — never commit real API keys
+.env
+server/.env
+
+# Node dependencies (reinstall with: cd server && npm install)
+node_modules/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/

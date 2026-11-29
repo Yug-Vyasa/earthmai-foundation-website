@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beach &amp; Coastal Cleanups &mdash; Campaigns &mdash; Earthmai Foundation</title>
+  <meta name="description" content="Earthmai Foundation clean-up drives at Girgaon Chowpatty, Dadar Chowpatty and Powai Lake: 276 kg of waste removed by 492 volunteer turnouts across twelve documented drives." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       CORE (shared look: header, menu, footer, modal)
+       ========================================================= */
+    :root {
+      --cream: #fbf6e9; --cream-2: #f5edd8; --paper: #fffaf0; --line: #e4d8bd;
+      --teal: #1d4b57; --teal-dark: #133a44; --teal-ink: #1e3d45;
+      --orange: #e5841f; --orange-dark: #c96d12; --red: #d23b30; --green: #5b8a2d; --muted: #5d6e70;
+      --serif: "Fraunces", Georgia, serif; --sans: "Rubik", system-ui, sans-serif; --mono: "Rubik", system-ui, sans-serif;
+      --shadow: 0 1px 0 rgba(29,75,87,.08), 0 12px 30px -18px rgba(29,75,87,.35);
+      --ease: cubic-bezier(.22,.8,.24,1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+    body { margin: 0; font-family: var(--sans); color: var(--teal-ink); background: var(--cream); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    .container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .small { font-size: 10px; }
+    .muted { color: var(--muted); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 4px; border: 1.5px solid transparent;
+      font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+      transition: transform .2s var(--ease), background .2s, color .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-orange { background: var(--orange); color: #fff; box-shadow: 0 8px 18px -10px var(--orange); }
+    .btn-orange:hover { background: var(--orange-dark); }
+    .btn-ghost-light { border-color: rgba(255,255,255,.6); color: #fff; }
+    .btn-ghost-light:hover { background: #fff; color: var(--teal); }
+    .btn-donate { background: var(--red); color: #fff; font-family: var(--sans); text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 700; padding: 10px 18px; }
+    .btn-donate:hover { background: #b52c22; }
+    .btn.full { width: 100%; }
+    .icon-btn { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid var(--teal-ink); border-radius: 8px; background: transparent; transition: background .2s, color .2s; }
+    .icon-btn:hover { background: var(--teal-ink); color: var(--cream); }
+    .icon-btn.round { border-radius: 50%; width: 38px; height: 38px; }
+
+    /* header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(251,246,233,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; gap: 20px; height: 72px; }
+    .search { flex: 0 1 520px; margin-left: 80px; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--teal-ink); border-radius: 6px; padding: 0 14px; height: 40px; background: var(--paper); color: var(--muted); }
+    .search input { border: 0; outline: 0; background: transparent; width: 100%; font: inherit; font-size: 14px; color: var(--teal-ink); }
+    .search:focus-within { box-shadow: 0 0 0 3px rgba(229,132,31,.25); }
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+    .logo-badge { position: relative; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--line); background: var(--paper); display: grid; place-items: center; text-decoration: none; }
+    .logo-badge img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .logo-badge.sm { width: 36px; height: 36px; }
+    .logo-fallback { font-size: 22px; }
+
+    /* hamburger menu panel */
+    .menu-toggle { display: flex; align-items: center; gap: 14px; }
+    .menu-btn { width: 44px; height: 44px; }
+    .menu-btn .i-close { display: none; }
+    .menu-state { font-weight: 600; opacity: 0; transform: translateX(-6px); transition: opacity .3s, transform .3s var(--ease); }
+    body.menu-open .menu-btn .i-open { display: none; }
+    body.menu-open .menu-btn .i-close { display: block; }
+    body.menu-open .menu-state { opacity: 1; transform: none; }
+    .menu-panel { position: fixed; left: 0; right: 0; top: 72px; z-index: 45; max-height: calc(100vh - 72px); overflow-y: auto; padding: 48px 0 40px; visibility: hidden; pointer-events: none; }
+    .menu-panel.open { visibility: visible; pointer-events: auto; }
+    .menu-card { background: var(--cream); border: 2px solid var(--teal-ink); border-radius: 12px; padding: 36px 40px 40px; box-shadow: 0 24px 50px -24px rgba(19,58,68,.45);
+      opacity: 0; transform: translateY(-18px) scale(.985); transition: opacity .35s var(--ease), transform .45s var(--ease); }
+    .menu-panel.open .menu-card { opacity: 1; transform: none; }
+    .menu-status { display: flex; align-items: center; gap: 8px; margin: 0; padding-bottom: 22px; border-bottom: 1px solid var(--line); font-weight: 600; }
+    .dot-green { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+    .menu-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 30px; }
+    .menu-col h6 { margin: 0 0 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-weight: 600; }
+    .menu-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .menu-link { display: grid; grid-template-columns: 44px 1fr 32px; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid transparent; border-radius: 8px; text-decoration: none; transition: background .25s, border-color .25s, transform .25s var(--ease); }
+    .m-ico { display: grid; place-items: center; }
+      .m-ico svg { width: 38px; height: 38px; overflow: visible; color: #0d4452; fill: #0d4452; stroke: #5a7d28; stroke-width: .8; stroke-linejoin: round; paint-order: stroke; transition: transform .3s cubic-bezier(.22,.8,.24,1); }
+      .m-ico .g { fill: #5a7d28; }
+      .m-ico .c { fill: #fbf6e9; }
+      .m-txt { color: #0e3a4b; }
+      .menu-link:hover .m-ico svg, .menu-link:focus-visible .m-ico svg { transform: scale(1.08); }
+    .m-txt { font-size: 22px; font-weight: 700; text-align: center; transition: color .25s; }
+    .special .m-txt { text-align: left; font-size: 20px; }
+    .m-arrow { display: grid; place-items: center; width: 32px; height: 30px; border: 1.5px solid #b9c3c2; border-radius: 4px; font-size: 18px; line-height: 1; background: var(--paper); transition: all .25s; }
+    .menu-link:hover, .menu-link:focus-visible, .menu-link.current { background: #fff; border-color: #f2d3ad; outline: none; }
+    .menu-link:hover, .menu-link:focus-visible { transform: translateX(4px); }
+    .menu-link:hover .m-txt, .menu-link:focus-visible .m-txt, .menu-link.current .m-txt { color: var(--orange); }
+    .menu-link:hover .m-arrow, .menu-link:focus-visible .m-arrow, .menu-link.current .m-arrow { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .menu-col li { opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease), transform .4s var(--ease); }
+    .menu-panel.open .menu-col li { opacity: 1; transform: none; }
+    .menu-panel.open .menu-col li:nth-child(2) { transition-delay: .05s; }
+    .menu-panel.open .menu-col li:nth-child(3) { transition-delay: .1s; }
+    .menu-panel.open .menu-col li:nth-child(4) { transition-delay: .15s; }
+    .drawer-backdrop { position: fixed; inset: 72px 0 0 0; z-index: 44; background: rgba(251,246,233,.82); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .35s; }
+    .drawer-backdrop.show { opacity: 1; pointer-events: auto; }
+
+    /* image placeholder (until real photos are added) */
+    .ph { position: relative; overflow: hidden; background: var(--teal); }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform .8s var(--ease); }
+    .ph-green { background: radial-gradient(circle at 30% 30%, #8fb35a, transparent 60%), linear-gradient(160deg, #4f7d36, #2b5228); }
+    .ph-brown { background: radial-gradient(circle at 70% 20%, #d9a86a, transparent 55%), linear-gradient(160deg, #8a5a32, #4f3522); }
+    .ph-blue  { background: radial-gradient(circle at 50% 10%, #cfe3ea, transparent 50%), linear-gradient(180deg, #7fa7b8 0%, #c9b48d 75%); }
+    .ph-warm  { background: radial-gradient(circle at 30% 70%, #e8b97a, transparent 55%), linear-gradient(160deg, #9a6a3c, #5c3f28); }
+
+    /* footer */
+    .site-footer { background: var(--teal-dark); color: #cfe0e2; padding: 72px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.1fr 1.4fr; gap: 36px; }
+    .footer-logo { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; color: #fff; }
+    .footer-brand p { font-size: 13.5px; max-width: 360px; }
+    .site-footer h5 { color: #fff; margin: 6px 0 18px; font-size: 11px; }
+    .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 13.5px; }
+    .site-footer a { text-decoration: none; transition: color .2s; }
+    .site-footer a.active { color: #fff; font-weight: 700; }
+    .site-footer a:hover { color: var(--orange); }
+    .socials { display: flex; gap: 8px; margin-top: 16px; }
+    .socials a { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(207,224,226,.4); display: grid; place-items: center; font-family: var(--mono); font-size: 11px; }
+    .socials a:hover { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .footer-contact .ci { display: flex; gap: 10px; font-size: 13px; margin: 0 0 14px; }
+    .footer-contact .ci svg { flex-shrink: 0; margin-top: 4px; color: var(--orange); }
+    .footer-contact .ci.mono { text-transform: none; }
+    .footer-contact a { word-break: break-all; text-decoration: underline; }
+    .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(207,224,226,.15); font-size: 10px; color: #8fb0b4; }
+
+    /* modal + toast */
+    .modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(19,58,68,.55); backdrop-filter: blur(4px); }
+    .modal[hidden] { display: none; }
+    .modal-card { position: relative; width: min(460px, 100%); max-height: 90vh; overflow: auto; background: var(--paper); border: 1.5px solid var(--teal-ink); border-radius: 14px; padding: 32px 28px; text-align: center; box-shadow: 10px 10px 0 var(--teal-ink); animation: pop .45s var(--ease); }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; font-size: 20px; line-height: 1; }
+    @keyframes pop { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+    .chip { display: inline-block; background: var(--cream-2); border: 1px solid var(--line); padding: 4px 10px; border-radius: 3px; font-size: 10px; }
+    .h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 10px 0 6px; }
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--teal-dark); color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 14px; transition: all .35s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* =========================================================
+       PAGE: Campaigns
+       ========================================================= */
+    /* hero */
+    .cp-hero { position: relative; padding: 64px 0 128px;
+      background: radial-gradient(55% 75% at 0% 0%, rgba(242,179,90,.30), transparent 70%), radial-gradient(45% 60% at 100% 100%, rgba(242,179,90,.14), transparent 70%); }
+    .cp-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; }
+    .cp-hero h1 { margin: 0 0 22px; font-family: var(--serif); font-weight: 500; font-size: clamp(44px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.02em; color: var(--teal-ink); }
+    .cp-hero h1 em { font-style: italic; color: var(--orange-dark); }
+    .cp-hero-copy p { max-width: 520px; margin: 0 0 28px; font-size: 18px; color: #3b5559; }
+    .cp-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cp-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; transition: transform .3s var(--ease), box-shadow .3s, background-color .2s, color .2s; }
+    .cp-btn svg { width: 16px; height: 16px; }
+    .cp-btn.primary { background: var(--orange); color: #fff; box-shadow: 0 10px 20px -12px var(--orange); }
+    .cp-btn.primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .cp-btn.soft { border-color: var(--line); background: var(--cream-2); color: var(--teal-ink); }
+    .cp-btn.soft:hover { background: #fff; transform: translateY(-2px); }
+    .cp-hero-img { margin: 0; padding: 10px; border-radius: 22px; background: #fff; box-shadow: 0 2px 6px rgba(14,58,75,.08), 0 40px 70px -36px rgba(14,58,75,.55); }
+    .cp-hero-img .ph { aspect-ratio: 4 / 3; border-radius: 16px; }
+
+    /* foundation-wide figures */
+    .cp-stats { position: relative; z-index: 2; margin-top: -84px; padding: 36px clamp(20px, 3vw, 36px); border-radius: 22px; background: #fff; box-shadow: 0 2px 6px rgba(14,58,75,.06), 0 30px 60px -36px rgba(14,58,75,.5); }
+    .cp-stats-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 26px; }
+    .cp-pill { display: inline-block; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--cream-2); font: 600 10.5px var(--mono); letter-spacing: .06em; color: var(--teal-ink); }
+    .cp-stats-head h2 { margin: 10px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); color: var(--teal-ink); }
+    .cp-stats-head p { max-width: 340px; margin: 0; font-size: 13.5px; color: var(--muted); }
+    .cp-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .cp-stat { padding: 22px 20px 24px; border-radius: 16px; background: #f8f1e1; transition: transform .35s var(--ease), box-shadow .35s; }
+    .cp-stat:hover { transform: translateY(-4px); box-shadow: 0 18px 30px -22px rgba(14,58,75,.5); }
+    .cp-ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--cb, #fde7cc); color: var(--cc, var(--orange-dark)); }
+    .cp-ico svg { width: 18px; height: 18px; }
+    .cp-stat b { display: block; margin: 16px 0 12px; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; letter-spacing: -.02em; color: var(--teal-ink); }
+    .cp-stat h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; color: var(--teal-ink); }
+    .cp-stat p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+    /* campaigns */
+    .cp-work { padding: 96px 0 40px; }
+    .cp-eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 11px var(--mono); letter-spacing: .12em; color: var(--orange-dark); }
+    .cp-eyebrow svg { width: 14px; height: 14px; }
+    .cp-work h2, .cp-approach h2 { max-width: 820px; margin: 12px 0 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.015em; color: var(--teal-ink); }
+    .cp-lead { max-width: 760px; margin: 0; font-size: 17px; color: #3b5559; }
+    .cp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+    .cp-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 18px 36px -26px rgba(14,58,75,.5); transition: transform .4s var(--ease), box-shadow .4s; }
+    .cp-card:hover { transform: translateY(-6px); box-shadow: 0 2px 4px rgba(14,58,75,.06), 0 30px 50px -28px rgba(14,58,75,.6); }
+    .cp-card .ph { aspect-ratio: 16 / 9; }
+    .cp-card:hover .ph img { transform: scale(1.05); }
+    .cp-card-body { display: flex; flex: 1; flex-direction: column; padding: 22px; }
+    .cp-card h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--teal-ink); }
+    .cp-card-body > p { margin: 0 0 16px; font-size: 14.5px; color: #4c6265; }
+    .cp-note { margin: 0 0 16px; padding: 10px 12px; border-radius: 10px; background: #f8f1e1; }
+    .cp-note small { display: block; margin-bottom: 2px; font: 700 10px var(--mono); letter-spacing: .08em; color: var(--orange-dark); }
+    .cp-note strong { display: block; font-size: 16.5px; font-weight: 600; line-height: 1.35; color: var(--teal-ink); }
+    .cp-note span { font-size: 13px; color: #3b5559; }
+    .cp-checks { display: grid; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 13.5px; color: #2d4a50; }
+    .cp-checks li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; }
+    .cp-checks svg { width: 16px; height: 16px; margin-top: 2px; color: var(--cc, var(--teal-ink)); }
+    .cp-card-link { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: auto; padding: 11px 16px; border-radius: 999px; background: #f3ead6; color: var(--teal-ink); font-size: 14.5px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
+    .cp-card-link:hover { background: var(--teal-ink); color: #fff; }
+    .cp-card-link svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+    .cp-card-link:hover svg { transform: translate(2px, -2px); }
+
+    /* approach */
+    .cp-approach { padding: 80px 0 104px; text-align: center; }
+    .cp-approach h2 { margin-inline: auto; }
+    .cp-approach .cp-lead { max-width: 560px; margin-inline: auto; }
+    .cp-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; margin-top: 44px; text-align: left; }
+    .cp-step { padding: 24px 22px 26px; border-radius: 18px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 16px 32px -24px rgba(14,58,75,.45); transition: transform .35s var(--ease), box-shadow .35s; }
+    .cp-step:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(14,58,75,.06), 0 26px 44px -26px rgba(14,58,75,.55); }
+    .cp-step-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .cp-num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--cb); color: var(--cc); font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .cp-step-top svg { width: 22px; height: 22px; color: #9aa6a8; transition: transform .4s var(--ease), color .3s; }
+    .cp-step:hover .cp-step-top svg { transform: rotate(-8deg) scale(1.1); color: var(--cc); }
+    .cp-step h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; color: var(--teal-ink); }
+    .cp-step p { margin: 0; font-size: 14.5px; color: #4c6265; }
+
+    @media (max-width: 1024px) {
+      .cp-stat-grid, .cp-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 860px) {
+      .cp-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .cp-hero { padding: 48px 0 112px; }
+    }
+    @media (max-width: 640px) {
+      .cp-cards, .cp-steps { grid-template-columns: 1fr; }
+      .cp-stat-grid { gap: 12px; }
+      .cp-stats-head p { max-width: none; }
+      .cp-work { padding-top: 72px; }
+    }
+    @media (max-width: 420px) {
+      .cp-stat-grid { grid-template-columns: 1fr; }
+    }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* =========================================================
+       PAGE: Campaign detail
+       ========================================================= */
+    .cd-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 22px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+    .cd-crumbs a { color: var(--teal-ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+    .cd-crumbs a:hover { border-color: currentColor; }
+    .cd-crumbs li + li::before { content: "›"; margin-right: 6px; color: #a2adae; }
+    .cd-tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px; padding: 5px 12px 5px 6px; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.08); font: 600 11px var(--mono); letter-spacing: .08em; color: var(--teal-ink); }
+    .cd-tag i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--cc); color: #fff; font-style: normal; font-size: 10.5px; }
+    .cd-hero h1 { font-size: clamp(40px, 5vw, 64px); }
+    .cd-hero h1 em { color: var(--ce, var(--cc)); }
+    .cd-hero-img { position: relative; }
+    .cd-chip { position: absolute; left: -18px; bottom: 28px; z-index: 2; max-width: 260px; padding: 12px 16px; border-radius: 14px; background: #fff; box-shadow: 0 18px 40px -20px rgba(14,58,75,.6); font-size: 13px; line-height: 1.4; color: #3b5559; }
+    .cd-chip small { display: block; margin-bottom: 2px; font: 700 10px var(--mono); letter-spacing: .08em; color: var(--cc); }
+    .cd-chip strong { color: var(--teal-ink); }
+    .cd-stats .cp-stat b { font-size: clamp(36px, 3.8vw, 50px); }
+
+    /* about */
+    .cd-about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; padding: 96px 0 24px; }
+    .cd-about h2, .cd-sec-head h2 { margin: 12px 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.015em; color: var(--teal-ink); }
+    .cd-about-copy p { margin: 0 0 16px; font-size: 16.5px; color: #3b5559; }
+    .cd-about-copy p b { color: var(--teal-ink); font-weight: 600; }
+    .cd-steps { align-self: start; padding: 26px 26px 10px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 18px 36px -26px rgba(14,58,75,.5); }
+    .cd-steps h3 { margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--cc); }
+    .cd-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+    .cd-steps li { position: relative; padding: 0 0 18px 46px; counter-increment: s; font-size: 14.5px; color: #4c6265; }
+    .cd-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--cb); color: var(--cc); font: 600 13px var(--serif); }
+    .cd-steps li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 34px; bottom: 4px; width: 1px; background: var(--line); }
+    .cd-steps li b { display: block; margin-bottom: 2px; font-size: 15.5px; font-weight: 600; color: var(--teal-ink); }
+
+    /* drive log */
+    .cd-log { padding: 80px 0 24px; }
+    .cd-sec-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px 40px; margin-bottom: 28px; }
+    .cd-sec-head h2 { margin-bottom: 0; }
+    .cd-sec-head p { max-width: 420px; margin: 0; font-size: 14.5px; color: var(--muted); }
+    .cd-table { overflow: hidden; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 18px 36px -26px rgba(14,58,75,.5); }
+    .cd-row { display: grid; grid-template-columns: 150px minmax(0, 1.25fr) minmax(0, 1.6fr) 110px 130px; gap: 18px; align-items: center; padding: 16px 24px; border-top: 1px solid #efe6d2; font-size: 14.5px; color: #3b5559; transition: background-color .2s; }
+    .cd-row:first-child { border-top: 0; }
+    .cd-row:not(.cd-row-head):hover { background: #fcf8ee; }
+    .cd-row-head { padding-block: 12px; background: #f8f1e1; font: 700 10.5px var(--mono); letter-spacing: .08em; color: var(--teal-ink); }
+    .cd-date { font-weight: 600; color: var(--teal-ink); }
+    .cd-date small { display: block; font-weight: 400; font-size: 12px; color: var(--muted); }
+    .cd-place { font-weight: 500; color: var(--teal-ink); }
+    .cd-num { font-variant-numeric: tabular-nums; }
+    .cd-num b { font-family: var(--serif); font-weight: 600; font-size: 19px; color: var(--teal-ink); }
+    .cd-result b { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--cb); color: var(--cc); font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .cd-row .cd-lbl { display: none; }
+    .cd-note { margin: 14px 4px 0; font-size: 12.5px; color: var(--muted); }
+    .cd-note a { color: var(--teal-ink); }
+
+    /* highlight band */
+    .cd-band { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; margin-top: 80px; border-radius: 24px; background: var(--teal-dark); color: #e8efe9; box-shadow: 0 40px 70px -40px rgba(14,58,75,.7); }
+    .cd-band .ph { min-height: 340px; }
+    .cd-band-copy { padding: clamp(28px, 4vw, 52px); }
+    .cd-band-copy small { display: block; margin-bottom: 12px; font: 700 11px var(--mono); letter-spacing: .12em; color: #f2b35a; }
+    .cd-band-copy h2 { margin: 0 0 14px; font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 3vw, 38px); line-height: 1.12; color: #fff; }
+    .cd-band-copy p { margin: 0 0 22px; font-size: 15.5px; color: #c9d8d6; }
+    .cd-band-nums { display: flex; flex-wrap: wrap; gap: 14px 36px; }
+    .cd-band-nums div { font-size: 13px; color: #a9c0bd; }
+    .cd-band-nums b { display: block; font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1.05; color: #fff; }
+
+    /* gallery */
+    .cd-gallery { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 14px; margin-top: 30px; }
+    .cd-gallery figure { position: relative; margin: 0; overflow: hidden; border-radius: 16px; }
+    .cd-gallery figure:first-child { grid-row: span 2; }
+    .cd-gallery .ph { position: absolute; inset: 0; }
+    .cd-gallery figure:hover .ph img { transform: scale(1.05); }
+    .cd-gallery figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2; padding: 7px 11px; border-radius: 10px; background: rgba(255,250,240,.92); font-size: 12.5px; line-height: 1.35; color: var(--teal-ink); backdrop-filter: blur(4px); }
+
+    /* stories + join */
+    .cd-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 80px 0 24px; }
+    .cd-panel { padding: 28px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 18px 36px -26px rgba(14,58,75,.5); }
+    .cd-panel h2 { margin: 10px 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); color: var(--teal-ink); }
+    .cd-story { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; padding: 10px; margin: 0 -10px; border-radius: 14px; color: inherit; text-decoration: none; transition: background-color .2s; }
+    .cd-story:hover { background: #f8f1e1; }
+    .cd-story .ph { width: 84px; height: 64px; border-radius: 10px; }
+    .cd-story small { display: block; font: 700 10px var(--mono); letter-spacing: .08em; color: var(--cc); }
+    .cd-story strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; color: var(--teal-ink); }
+    .cd-join p { margin: 0 0 18px; font-size: 15px; color: #4c6265; }
+    .cd-join ul { display: grid; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; font-size: 14.5px; color: #2d4a50; }
+    .cd-join li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; }
+    .cd-join li svg { width: 17px; height: 17px; margin-top: 2px; color: var(--cc); }
+    .cd-join .cp-actions .cp-btn.primary { background: var(--teal-ink); box-shadow: 0 10px 20px -12px var(--teal-ink); }
+    .cd-join .cp-actions .cp-btn.primary:hover { background: var(--teal-dark); }
+
+    /* other campaigns */
+    .cd-more { padding: 72px 0 104px; }
+    .cd-more h2 { margin: 12px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -.015em; color: var(--teal-ink); }
+    .cd-sec-head p a { color: var(--teal-ink); font-weight: 600; }
+    .cd-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; }
+    .cd-more-card { display: grid; grid-template-columns: 180px 1fr; overflow: hidden; border-radius: 20px; background: #fff; color: inherit; text-decoration: none; box-shadow: 0 1px 2px rgba(14,58,75,.06), 0 18px 36px -26px rgba(14,58,75,.5); transition: transform .4s var(--ease), box-shadow .4s; }
+    .cd-more-card:hover { transform: translateY(-5px); box-shadow: 0 2px 4px rgba(14,58,75,.06), 0 30px 50px -28px rgba(14,58,75,.6); }
+    .cd-more-card .ph { min-height: 160px; }
+    .cd-more-card:hover .ph img { transform: scale(1.05); }
+    .cd-more-card div:last-child { display: flex; flex-direction: column; justify-content: center; padding: 20px 22px; }
+    .cd-more-card small { font: 700 10.5px var(--mono); letter-spacing: .08em; color: var(--cc); }
+    .cd-more-card h3 { margin: 6px 0 8px; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; color: var(--teal-ink); }
+    .cd-more-card span { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--teal-ink); }
+    .cd-more-card span svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+    .cd-more-card:hover span svg { transform: translate(2px, -2px); }
+
+    @media (max-width: 1024px) {
+      .cd-row { grid-template-columns: 130px minmax(0, 1fr) minmax(0, 1.3fr) 90px 120px; gap: 14px; padding-inline: 18px; }
+      .cd-more-card { grid-template-columns: 1fr; }
+      .cd-more-card .ph { min-height: 0; aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 860px) {
+      .cd-about, .cd-two, .cd-band { grid-template-columns: 1fr; }
+      .cd-about { gap: 32px; padding-top: 72px; }
+      .cd-band .ph { min-height: 0; aspect-ratio: 16 / 9; }
+      .cd-chip { left: 12px; bottom: 12px; }
+      .cd-row-head { display: none; }
+      .cd-row { grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 18px 20px; }
+      .cd-row .cd-date, .cd-row .cd-place, .cd-row .cd-what { grid-column: 1 / -1; }
+      .cd-row .cd-lbl { display: block; font: 700 10px var(--mono); letter-spacing: .08em; color: var(--muted); }
+      .cd-row .cd-num, .cd-row .cd-result { margin-top: 6px; }
+      .cd-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 170px 170px; }
+      .cd-gallery figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+    }
+    @media (max-width: 640px) {
+      .cd-more-grid { grid-template-columns: 1fr; }
+      .cd-log, .cd-two { padding-top: 64px; }
+      .cd-band { margin-top: 64px; }
+      .cd-gallery { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
+      .cd-gallery figure:first-child { grid-column: auto; }
+      .cd-panel { padding: 22px; }
+    }
+
+    /* responsive */
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .footer-brand, .footer-contact { grid-column: span 3; }
+      .search { margin-left: 0; }
+      .menu-cols { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .menu-col.special { grid-column: span 2; }
+    }
+    @media (max-width: 820px) {
+      .pillar-row { grid-template-columns: 1fr; gap: 20px; }
+      .pillar-list { gap: 56px; }
+      .globe { opacity: .35; }
+    }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+      .header-inner { gap: 10px; height: 64px; }
+      .search, .menu-state { display: none; }
+      .btn-donate { padding: 9px 12px; font-size: 13px; }
+      .menu-panel { top: 64px; max-height: calc(100vh - 64px); padding: 16px 0; }
+      .drawer-backdrop { top: 64px; }
+      .pill-bar { top: 64px; }
+      .menu-cols { grid-template-columns: 1fr; gap: 24px; }
+      .menu-col.special { grid-column: auto; }
+      .menu-card { padding: 20px 16px; }
+      .m-txt, .special .m-txt { font-size: 18px; text-align: left; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-brand, .footer-contact { grid-column: span 2; }
+      .pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .pill-link { white-space: nowrap; }
+      .pillar-card { padding: 24px 20px; }
+      .cta-band { padding: 48px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  
+      /* =========================================================
+         Donate popup ("Donate us" → "Thank you so much")
+         ========================================================= */
+      .dn-overlay { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px; background: rgba(95, 128, 128, 0.58); backdrop-filter: blur(3px); }
+      .dn-overlay[hidden] { display: none; }
+      .dn-card { position: relative; width: min(500px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; background: #fff8e8; border-radius: 4px; padding: 30px clamp(18px, 4vw, 28px) 22px; color: #0e3a4b; font-family: "Rubik", system-ui, sans-serif; box-shadow: 0 30px 70px -30px rgba(19, 58, 68, 0.6); animation: dnIn 0.4s cubic-bezier(0.22, 0.8, 0.24, 1); }
+      @keyframes dnIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+      .dn-close { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border: 1.5px solid #0e3a4b; border-radius: 6px; background: transparent; color: #0e3a4b; font-size: 18px; line-height: 1; cursor: pointer; }
+      .dn-close:hover { background: #0e3a4b; color: #fff; }
+      .dn-logo { position: relative; width: 36px; height: 36px; margin: 0 auto; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #fff; border: 1px solid #e4d8bd; font-size: 18px; }
+      .dn-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .dn-title { display: table; margin: 10px auto 0; padding-bottom: 3px; border-bottom: 3px solid #0e3a4b; font-size: 29px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+      .dn-sub { margin: 10px 0 20px; text-align: center; font-family: "Rubik", system-ui, sans-serif; font-size: 12px; color: #3b6670; }
+      .dn-sub i { font-style: normal; color: #e5841f; margin: 0 8px; }
+      .dn-row-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+      .dn-label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; }
+      .dn-chip { padding: 2px 8px; border: 1px solid #cddcae; border-radius: 3px; background: #eef3df; font-family: "Rubik", system-ui, sans-serif; font-size: 10px; color: #4b6d1f; }
+      .dn-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .dn-amt { position: relative; display: grid; place-items: center; height: 42px; border: 1.5px solid #0e3a4b; border-radius: 4px; background: #fff; font-family: "Rubik", system-ui, sans-serif; font-size: 15px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+      .dn-amt:hover { background: #f1f5f5; }
+      .dn-amt input { position: absolute; opacity: 0; pointer-events: none; }
+      .dn-amt:has(input:checked) { background: #0e3a4b; color: #fff; }
+      .dn-amt:has(input:focus-visible) { outline: 3px solid rgba(229, 132, 31, 0.5); outline-offset: 2px; }
+      .dn-input { width: 100%; height: 38px; padding: 0 12px; border: 1.5px solid #b8c6c9; border-radius: 4px; background: #fff; font-family: "Rubik", system-ui, sans-serif; font-size: 13.5px; color: #0e3a4b; }
+      .dn-input::placeholder { color: #8a9ca0; }
+      .dn-input:focus { outline: none; border-color: #0e3a4b; box-shadow: 0 0 0 3px rgba(14, 58, 75, 0.12); }
+      .dn-custom { margin-top: 10px; }
+      .dn-fields { display: grid; gap: 9px; margin-top: 18px; }
+      .dn-field { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 0 12px; }
+      .dn-field > span { font-size: 13px; font-weight: 700; }
+      .dn-err { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 600; color: #d23b30; }
+      .dn-field .dn-err { grid-column: 2; }
+      .dn-err:empty { display: none; }
+      .bad > .dn-input, .bad .dn-input { border-color: #d23b30; }
+      .dn-note { margin: 6px 0 0 90px; font-family: "Rubik", system-ui, sans-serif; font-size: 10.5px; color: #3b6670; }
+      .dn-note b { color: #e5841f; }
+      .dn-pay { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 44px; margin-top: 20px; border: 0; border-radius: 4px; background: #e5841f; color: #fff; font-family: "Rubik", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+      .dn-pay:hover { background: #c96d12; }
+      .dn-pay[disabled] { opacity: 0.75; cursor: progress; }
+      .dn-form-err { margin: 12px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #d23b30; }
+      .dn-form-err:empty { display: none; }
+      .dn-secure { margin: 14px 0 0; text-align: center; font-family: "Rubik", system-ui, sans-serif; font-size: 10.5px; color: #3b6670; }
+      .dn-secure b { font-family: "Rubik", sans-serif; font-weight: 800; color: #0e3a4b; }
+      .dn-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .dn-badges span { padding: 1px 5px; border: 1px solid #b8c6c9; background: #fff; font-size: 8.5px; font-weight: 800; color: #3b6670; }
+      .dn-thanks { text-align: center; }
+      .dn-tick { width: 58px; height: 58px; margin: 0 auto; border-radius: 50%; border: 2px solid #5b8a2d; background: #eef3df; color: #5b8a2d; display: grid; place-items: center; animation: dnIn 0.5s; }
+      .dn-thanks h3 { display: table; margin: 14px auto 0; padding-bottom: 7px; border-bottom: 2px solid #0e3a4b; font-size: clamp(26px, 4vw, 33px); font-weight: 800; letter-spacing: -0.03em; outline: none; }
+      .dn-lead { margin: 14px 0 18px; font-size: 15.5px; color: #2d5560; }
+      .dn-txn { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; padding: 10px 12px; border: 1px solid #e0d6bd; border-radius: 6px; background: #fdf6e3; font-size: 12.5px; font-weight: 700; }
+      .dn-txn code { font-family: "Rubik", system-ui, sans-serif; font-weight: 700; color: #e5841f; }
+      .dn-txn .eligible { padding: 2px 8px; border-radius: 3px; background: #e5ecd6; font-weight: 600; }
+      .dn-txn .status { flex-basis: 100%; color: #2e7d4f; }
+      .dn-txn .status.demo { color: #c96d12; }
+      .dn-btns { display: flex; justify-content: center; gap: 14px; margin: 20px 0; }
+      .dn-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 140px; height: 42px; padding: 0 16px; border: 2px solid #0e3a4b; border-radius: 6px; background: #fff; color: #0e3a4b; font: 800 14px "Rubik", sans-serif; cursor: pointer; transition: background 0.2s, color 0.2s; }
+      .dn-btn:hover { background: #0e3a4b; color: #fff; }
+      .dn-btn.solid { background: #e5841f; border-color: #e5841f; color: #fff; }
+      .dn-btn.solid:hover { background: #c96d12; border-color: #c96d12; }
+      .dn-btn[disabled] { opacity: 0.45; cursor: not-allowed; }
+      .dn-share { padding-top: 18px; border-top: 1px solid #e4dccb; }
+      .dn-share p { margin: 0 0 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #5d7f86; }
+      .dn-share-row { display: flex; justify-content: center; gap: 16px; }
+      .dn-share button { display: grid; place-items: center; gap: 2px; width: 50px; height: 50px; padding: 6px 0; border: 2px solid #0e3a4b; border-radius: 4px; background: #fff; color: #0e3a4b; font: 800 9px "Rubik", sans-serif; cursor: pointer; }
+      .dn-share button:hover { background: #0e3a4b; color: #fff; }
+      .dn-share svg { width: 19px; height: 19px; }
+      .dn-foot { margin: 16px 0 0; font-size: 11.5px; color: #5d7f86; }
+      .dn-foot a { color: #0e3a4b; }
+      @media (max-width: 560px) {
+        .dn-title { font-size: 26px; }
+        .dn-field { grid-template-columns: 1fr; }
+        .dn-field > span { margin-bottom: 6px; }
+        .dn-field .dn-err { grid-column: 1; }
+        .dn-note { margin-left: 0; }
+        .dn-amounts { gap: 8px; }
+        .dn-amt { font-size: 13.5px; }
+        .dn-btns { flex-direction: column; gap: 12px; }
+        .dn-btn { width: 100%; }
+      }
+    </style>
+    <link rel="stylesheet" href="Assets%20Folder/earthmai-polish.css" />
+    <script src="Assets%20Folder/earthmai-polish.js" defer></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="Assets%20Folder/razorpay-demo.js" defer></script>
+</head>
+<body data-page="campaign">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="menu-toggle">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <svg class="i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <span class="mono menu-state" aria-hidden="true">[MENU OPEN]</span>
+      </div>
+      <form class="search" id="searchForm" role="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search drives, reports, stories…" aria-label="Search the site" />
+      </form>
+      <div class="header-actions">
+        <a href="profile.html" class="icon-btn round" aria-label="Your account">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        </a>
+        <a href="#donate" class="btn btn-donate" data-open-donate>Donate Now
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        </a>
+        <a href="index.html" class="logo-badge" aria-label="Earthmai Foundation home">
+          <img src="Assets%20Folder/logo.png" alt="" onerror="this.remove()" /><span class="logo-fallback" aria-hidden="true">🌍</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HAMBURGER MENU PANEL ============ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="menu-panel" id="drawer" aria-label="Main menu" aria-hidden="true">
+    <div class="container">
+      <div class="menu-card">
+        <p class="mono small menu-status"><span class="dot-green"></span> MENU OPEN: [HAMBURGER MENU]</p>
+        <div class="menu-cols">
+          <div class="menu-col">
+            <h6 class="mono small">NAVIGATION / 01</h6>
+            <ul>
+              <li><a href="index.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 1.5 11.8l1.4 1.5L4.5 12V21H10v-6h4v6h5.5V12l1.6 1.3 1.4-1.5z"/></svg></span><span class="m-txt">Home</span><span class="m-arrow">›</span></a></li>
+              <li><a href="about.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.6" cy="6.8" r="3"/><path d="M1 17.5v-1.2c0-3 2.5-5 5.6-5 1.6 0 3 .5 4 1.4L8.5 17.5z"/><circle cx="17.4" cy="6.8" r="3"/><path d="M23 17.5v-1.2c0-3-2.5-5-5.6-5-1.6 0-3 .5-4 1.4l2.1 4.8z"/><circle class="g" cx="12" cy="10.2" r="3.4" stroke="#fbf6e9" stroke-width="2"/><path class="g" d="M5.6 22.5c0-3.9 2.9-6.6 6.4-6.6s6.4 2.7 6.4 6.6z" stroke="#fbf6e9" stroke-width="2"/></svg></span><span class="m-txt">About Us</span><span class="m-arrow">›</span></a></li>
+              <li><a href="what-we-do.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 22.5 12 12 22.5 1.5 12z"/><path d="M9.4 9.4a2.6 2.6 0 1 1 3.8 2.3c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="#fbf6e9" stroke-width="2.1" stroke-linecap="round"/><circle class="c" cx="12" cy="16.9" r="1.25"/></svg></span><span class="m-txt">What We Do</span><span class="m-arrow">›</span></a></li>
+              <li><a href="get-involved.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 9.2 5 6l5 4.5-2.6 2.7a1.5 1.5 0 0 0 2.1 2.1l2.8-2.6 5 4.8-1.3 1.3-1.8-1.7-.8.8 1.8 1.7-1.3 1.3-1.8-1.7-.8.8 1.8 1.7-1.2 1.2a1.6 1.6 0 0 1-2.2 0L1 13.2z"/><path class="g" d="m12.8 5.6 4.7-.9 5.5 4.8v5.2l-2 1.6-6.8-6.3-3 2.9a1.3 1.3 0 0 1-1.8-1.8z"/></svg></span><span class="m-txt">Get Involved</span><span class="m-arrow">›</span></a></li>
+            </ul>
+          </div>
+          <div class="menu-col">
+            <h6 class="mono small">NAVIGATION / 02</h6>
+            <ul>
+              <li><a href="events.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 21.5 7.3 8.7l8 8z"/><path class="g" d="m2.5 21.5 2.4-6.4 4 4z"/><circle cx="16.2" cy="3.6" r="1.5"/><circle cx="21" cy="8.6" r="1.2"/><path d="M11.2 10.3c.8-2.1 2.6-2.8 3-5M13.6 12.7c2-.9 3.4-.2 5.6-1.8M18.4 2.6l.9 2M21.4 13.3l-2-.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="m-txt">Events</span><span class="m-arrow">›</span></a></li>
+              <li><a href="blog.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h10l5 5v8.5L12.5 22H4z"/><path d="M14 2.2V7h4.8" fill="none" stroke="#fbf6e9" stroke-width="1.3"/><path class="g" d="m20.9 11.6 2.1 2.1-7.8 7.8-3 .9.9-3z" stroke="#fbf6e9" stroke-width="1.5"/></svg></span><span class="m-txt">Blog</span><span class="m-arrow">›</span></a></li>
+              <li><a href="gallery.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="g" x="5" y="2" width="14" height="1.7" rx=".4"/><rect x="3.5" y="4.8" width="17" height="1.6" rx=".4"/><rect x="2" y="7.6" width="20" height="14.4" rx="1"/><circle class="c" cx="7.4" cy="11.4" r="1.7"/><path class="c" d="M4.3 19.6h15.4l-4.6-6.3-3.6 4.4-2.3-2.6z"/></svg></span><span class="m-txt">Gallery</span><span class="m-arrow">›</span></a></li>
+              <li><a href="contact.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 1.8h14.6a1.2 1.2 0 0 1 1.2 1.2v18a1.2 1.2 0 0 1-1.2 1.2H5.2z"/><circle class="c" cx="13" cy="9" r="2.7"/><path class="c" d="M8.4 17.6c0-2.7 2.1-4.4 4.6-4.4s4.6 1.7 4.6 4.4z"/><rect class="g" x="2.4" y="4.8" width="4.6" height="2.1" rx="1"/><rect class="g" x="2.4" y="10.9" width="4.6" height="2.1" rx="1"/><rect class="g" x="2.4" y="17" width="4.6" height="2.1" rx="1"/></svg></span><span class="m-txt">Contact</span><span class="m-arrow">›</span></a></li>
+            </ul>
+          </div>
+          <div class="menu-col special">
+            <h6 class="mono small">SPECIAL FEATURE / 03</h6>
+            <ul>
+              <li><a href="showcase.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.6" ry="11"/><rect class="g" x="10" y="10.4" width="4.2" height="3.1"/><path d="M10.1 6.4 8.8 17.6M15.3 6.4 14 17.6M6.4 10.1h11.2M6 13.9h11.2" fill="none" stroke="#fbf6e9" stroke-width="2.1" stroke-linecap="round"/></svg></span><span class="m-txt">Earthzoe Showcase</span><span class="m-arrow">→</span></a></li>
+              <li><a href="annual-reports.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 1.5h10.4l4.6 4.6v15.2a1.2 1.2 0 0 1-1.2 1.2H5.7a1.2 1.2 0 0 1-1.2-1.2z"/><path class="g" d="M14.9 1.5v4.6h4.6z"/><rect class="c" x="8" y="12.2" width="8" height="1.9" rx=".9"/><rect class="c" x="8" y="16" width="8" height="1.9" rx=".9"/></svg></span><span class="m-txt">Annual Reports</span><span class="m-arrow">→</span></a></li>
+              <li><a href="faq.html" class="menu-link"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2.5h20v15H9.2L4.2 22v-4.5H2z"/><path d="M9.4 6.9a2.6 2.6 0 1 1 3.8 2.3c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="#fbf6e9" stroke-width="2.1" stroke-linecap="round"/><circle class="c" cx="12" cy="14.4" r="1.25"/></svg></span><span class="m-txt">FAQ's</span><span class="m-arrow">→</span></a></li>
+              <li><a href="campaigns.html" class="menu-link current" aria-current="page"><span class="m-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.2a1.2 1.2 0 0 1 1.2-1.2h3.6l8.4-4.6a.8.8 0 0 1 1.2.7v15.8a.8.8 0 0 1-1.2.7L7.3 16H3.7a1.2 1.2 0 0 1-1.2-1.2z"/><path class="g" d="M6.4 16.4h3.4l1.3 4.5a.8.8 0 0 1-.8 1H8.6a.9.9 0 0 1-.9-.6z"/><path d="M19.6 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="#5a7d28" stroke-width="2" stroke-linecap="round"/><rect class="c" x="4.6" y="10.9" width="1.8" height="2.2" rx=".6"/></svg></span><span class="m-txt">Campaigns</span><span class="m-arrow">→</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="--cc:#1d4b57;--cb:#e2ebea;--ce:#2b7489">
+    <!-- ============ HERO ============ -->
+    <section class="cp-hero cd-hero" aria-labelledby="cdTitle">
+      <div class="container cp-hero-grid">
+        <div class="cp-hero-copy">
+          <ol class="cd-crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="campaigns.html">Campaigns</a></li><li aria-current="page">Beach &amp; Coastal Cleanups</li></ol>
+          <span class="cd-tag"><i>02</i>CAMPAIGN 02 &middot; COASTLINES</span>
+          <h1 id="cdTitle">Beach &amp;<br /><em>Coastal Cleanups</em></h1>
+          <p>Regular volunteer clean-ups along Mumbai&rsquo;s shorelines and lakes &mdash; Girgaon Chowpatty, Dadar Chowpatty and Powai Lake &mdash; with every drive and every kilo logged in our project reports.</p>
+          <div class="cp-actions">
+            <a class="cp-btn primary" href="volunteer.html">Join the next drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+            <a class="cp-btn soft" href="#drive-log">See every drive <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg></a>
+          </div>
+        </div>
+        <figure class="cp-hero-img cd-hero-img">
+          <div class="ph ph-blue"><img src="Assets%20Folder/coastal.jpg" alt="Volunteers collecting plastic waste on a rocky Mumbai shoreline" /></div>
+          <div class="cd-chip"><small>BIGGEST DRIVE YET</small><strong>11 Oct 2025</strong> &middot; Mega Beach Clean-up at Dadar Chowpatty: 150 volunteers, ~100 kg</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FIGURES ============ -->
+    <section class="container cd-stats" aria-labelledby="cdFigures">
+      <div class="cp-stats">
+        <div class="cp-stats-head">
+          <div>
+            <span class="cp-pill">FROM EARTHMAI PROJECT REPORTS &middot; 2021&ndash;2026</span>
+            <h2 id="cdFigures">Clean-up drives, counted</h2>
+          </div>
+          <p>Totals below add up every beach and lake clean-up documented in our project reports since our first drive in June 2021.</p>
+        </div>
+        <div class="cp-stat-grid">
+          <div class="cp-stat">
+            <span class="cp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg></span>
+            <b>12</b>
+            <h3>Clean-up drives</h3>
+            <p>Seven beach and five lake drives documented, 2021&ndash;2026.</p>
+          </div>
+          <div class="cp-stat">
+            <span class="cp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg></span>
+            <b>276</b>
+            <h3>Kilograms removed</h3>
+            <p>Plastic and mixed waste collected and disposed of responsibly.</p>
+          </div>
+          <div class="cp-stat">
+            <span class="cp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" /><circle cx="17" cy="9" r="2.5" /><path d="M16 14.2c2.8.3 5 2.6 5 5.8" /></svg></span>
+            <b>492</b>
+            <h3>Volunteer turnouts</h3>
+            <p>Total volunteer participation across all twelve drives.</p>
+          </div>
+          <div class="cp-stat">
+            <span class="cp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9c2 0 2 1.5 4 1.5S8 9 10 9s2 1.5 4 1.5S16 9 18 9s2 1.5 4 1.5M2 15c2 0 2 1.5 4 1.5S8 15 10 15s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5" /></svg></span>
+            <b>3</b>
+            <h3>Regular sites</h3>
+            <p>Girgaon Chowpatty, Dadar Chowpatty and Powai Lake.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="container cd-about" aria-labelledby="cdAbout">
+      <div class="cd-about-copy">
+        <span class="cp-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>ABOUT THE CAMPAIGN</span>
+        <h2 id="cdAbout">Keeping plastic out of the sea &mdash; and the lake</h2>
+          <p>It began on <b>World Environment Day, 5 June 2021</b>, when 15 Earthmai volunteers collected around 15 kg of plastic from the banks of <b>Powai Lake</b>. Since then the drives have spread to two of the city&rsquo;s busiest beaches, <b>Girgaon Chowpatty</b> and <b>Dadar Chowpatty</b>, and grown from a handful of people to crowds of more than a hundred.</p>
+          <p>Waste left on a beach does not stay there: with every tide, plastic is carried into the <b>Arabian Sea</b>, where it harms marine life. On a lake, it chokes the water body and the birds and fish that depend on it. Each drive removes that waste and disposes of it responsibly.</p>
+          <p>Just as important is the conversation on the sand. Volunteers talk to beach visitors and residents about <b>single-use plastic, littering and responsible disposal</b> &mdash; so that fewer bags are needed next time.</p>
+      </div>
+      <div class="cd-steps">
+        <h3>ON A TYPICAL CLEAN-UP DRIVE</h3>
+        <ol>
+            <li><b>Gather &amp; split up</b>Volunteers meet at the site, glove up and divide into teams along the shoreline.</li>
+            <li><b>Sweep the shore</b>Teams work the tide line or lake edge, picking up bottles, wrappers and mixed waste.</li>
+            <li><b>Bag &amp; dispose</b>Filled bags are gathered, the day&rsquo;s total is estimated and the waste is disposed of responsibly.</li>
+            <li><b>Spread the word</b>Volunteers talk to visitors about avoiding single-use plastic and littering.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DRIVE LOG ============ -->
+    <section class="container cd-log" id="drive-log" aria-labelledby="cdLog">
+      <div class="cd-sec-head">
+        <div>
+          <span class="cp-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>DRIVE LOG</span>
+          <h2 id="cdLog">Every clean-up drive, on the record</h2>
+        </div>
+        <p>Dates, places and numbers exactly as recorded in Earthmai Foundation&rsquo;s project reports. Newest first.</p>
+      </div>
+      <div class="cd-table" role="table" aria-label="Every clean-up drive, on the record">
+        <div class="cd-row cd-row-head" role="row"><div role="columnheader">DATE</div><div role="columnheader">LOCATION</div><div role="columnheader">DRIVE</div><div role="columnheader">VOLUNTEERS</div><div role="columnheader">RESULT</div></div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">15 Mar <small>2026</small></div>
+            <div class="cd-place" role="cell">Powai Lake, Mumbai</div>
+            <div class="cd-what" role="cell">Powai Lake Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>120</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>~26 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">24 Jan <small>2026</small></div>
+            <div class="cd-place" role="cell">Powai Lake, Mumbai</div>
+            <div class="cd-what" role="cell">Powai Lake Clean-up Drive on the IIT stretch</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>60</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>20 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">11 Oct <small>2025</small></div>
+            <div class="cd-place" role="cell">Dadar Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell"><b>Mega</b> Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>150</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>~100 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">15 Dec <small>2024</small></div>
+            <div class="cd-place" role="cell">Mumbai</div>
+            <div class="cd-what" role="cell">Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>12</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>~10 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">8 Sep <small>2024</small></div>
+            <div class="cd-place" role="cell">Dadar Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell">Dadar Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>10</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>15 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">29 Jan <small>2024</small></div>
+            <div class="cd-place" role="cell">Girgaon Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell">Chowpatty Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>20</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>10 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">3 Sep <small>2023</small></div>
+            <div class="cd-place" role="cell">Dadar Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell">Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>15</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>25 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">4 Jun <small>2023</small></div>
+            <div class="cd-place" role="cell">Powai Lake, Mumbai</div>
+            <div class="cd-what" role="cell">Powai Lake Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>20</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>10 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">16 Oct <small>2022</small></div>
+            <div class="cd-place" role="cell">Girgaon Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell">Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>20</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>10 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">17 Apr <small>2022</small></div>
+            <div class="cd-place" role="cell">Powai Lake, Mumbai</div>
+            <div class="cd-what" role="cell">Powai Lake Clean-up Drive &mdash; plastic bottles and other plastic waste</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>20</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>15 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">6 Feb <small>2022</small></div>
+            <div class="cd-place" role="cell">Girgaon Chowpatty, Mumbai</div>
+            <div class="cd-what" role="cell">Beach Clean-up Drive</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>30</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>20 kg</b></div>
+          </div>
+          <div class="cd-row" role="row">
+            <div class="cd-date" role="cell">5 Jun <small>2021</small></div>
+            <div class="cd-place" role="cell">Powai Lake, Mumbai</div>
+            <div class="cd-what" role="cell">Powai Lake Clean-up Drive on World Environment Day &mdash; our first</div>
+            <div class="cd-num" role="cell"><span class="cd-lbl">VOLUNTEERS</span><b>15</b></div>
+            <div class="cd-result" role="cell"><span class="cd-lbl">RESULT</span><b>15 kg</b></div>
+          </div>
+      </div>
+      <p class="cd-note">Source: Earthmai Foundation project reports, 2021&ndash;2026. Not counted above: the Bhandup Railway Station Cleanliness Drive (18 Jan 2026, 75 volunteers), a public-space clean-up. <a href="annual-reports.html">See annual reports</a></p>
+
+      <div class="cd-band">
+        <div class="ph ph-blue"><img src="Assets%20Folder/gallery-clean-ocean.jpg" alt="Volunteers standing behind sacks of collected waste on a beach" loading="lazy" /></div>
+        <div class="cd-band-copy">
+          <small>FEATURED &middot; 11 OCTOBER 2025</small>
+          <h2>The Mega Beach Clean-up at Dadar Chowpatty</h2>
+          <p>Our biggest clean-up so far brought 150 volunteers to Dadar Chowpatty. Together they collected around 100 kg of waste in one drive &mdash; more than a third of everything recorded since 2021.</p>
+          <div class="cd-band-nums">
+              <div><b>150</b>volunteers on the sand</div>
+              <div><b>~100 kg</b>of waste removed</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="container cd-log" aria-labelledby="cdGal">
+      <div class="cd-sec-head">
+        <div>
+          <span class="cp-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9" /><path d="M12 12c0-4 3-6 7-6 0 4-3 6-7 6z" /><path d="M12 14c0-3-2.5-5-6-5 0 3 2.5 5 6 5z" /></svg>IN PICTURES</span>
+          <h2 id="cdGal">From the shoreline</h2>
+        </div>
+        <p>Photos from Earthmai drives. See more in the <a href="gallery.html">gallery</a>.</p>
+      </div>
+      <div class="cd-gallery">
+        <figure><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai-2.jpg" alt="Volunteers standing behind a row of filled black garbage bags" loading="lazy" /></div><figcaption>Powai Lake &mdash; the day&rsquo;s haul, bagged and ready for disposal</figcaption></figure>
+        <figure><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai-iit-1.jpg" alt="A large group of students and volunteers on the Powai lakeside promenade" loading="lazy" /></div><figcaption>Students and volunteers at Powai Lake &middot; Jan 2026</figcaption></figure>
+        <figure><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai-iit-2.jpg" alt="Volunteers in gloves picking litter from the lake edge" loading="lazy" /></div><figcaption>Picking litter from the lake edge</figcaption></figure>
+        <figure><div class="ph ph-blue"><img src="Assets%20Folder/faq-drive.jpg" alt="Volunteers gathered on a beach before a clean-up" loading="lazy" /></div><figcaption>Gathering on the beach before a sweep</figcaption></figure>
+        <figure><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai-1.jpg" alt="Volunteers with collected bags beside Powai Lake" loading="lazy" /></div><figcaption>A full team turnout at Powai Lake</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ STORIES + JOIN ============ -->
+    <section class="container cd-two">
+      <div class="cd-panel">
+        <span class="cp-pill">READ MORE</span>
+        <h2>Stories from this campaign</h2>
+          <a class="cd-story" href="blog-post.html?post=powai-lake"><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai.jpg" alt="" loading="lazy" /></div><div><small>BLOG &middot; JUN 2023</small><strong>Reviving Powai Lake, One Cleanup at a Time</strong></div></a>
+          <a class="cd-story" href="blog-post.html?post=powai-iit-drive"><div class="ph ph-blue"><img src="Assets%20Folder/blog-powai-iit-1.jpg" alt="" loading="lazy" /></div><div><small>BLOG &middot; JAN 2026</small><strong>A Saturday by the Lake: Students and Volunteers at Powai&rsquo;s IIT Stretch</strong></div></a>
+          <a class="cd-story" href="blog-post.html?post=bhandup-station"><div class="ph ph-blue"><img src="Assets%20Folder/blog-bhandup-1.jpg" alt="" loading="lazy" /></div><div><small>BLOG &middot; JAN 2026</small><strong>Platform to Plastic-Free: A Sunday Clean-up at Bhandup Station</strong></div></a>
+      </div>
+      <div class="cd-panel cd-join">
+        <span class="cp-pill">GET INVOLVED</span>
+        <h2>Join the next clean-up</h2>
+        <p>Clean-ups are open to everyone &mdash; first-timers, students, families and company teams. One morning makes a visible difference.</p>
+        <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8 5.7-5.8" /></svg><span>Wear closed shoes &mdash; shorelines hide glass and sharp debris</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8 5.7-5.8" /></svg><span>Carry a refillable water bottle and sun protection</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12.5 2.8 2.8 5.7-5.8" /></svg><span>Colleges and companies can bring a group for a dedicated drive</span></li>
+        </ul>
+        <div class="cp-actions">
+          <a class="cp-btn primary" href="volunteer.html">Volunteer with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          <a class="cp-btn soft" href="get-involved.html#csr">Partner as a company</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OTHER CAMPAIGNS ============ -->
+    <section class="container cd-more" aria-labelledby="cdMore">
+      <span class="cp-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z" /></svg>MORE CAMPAIGNS</span>
+      <h2 id="cdMore" class="cd-more-title">Explore our other campaigns</h2>
+      <div class="cd-more-grid">
+        <a class="cd-more-card" href="campaign-tree-planting.html" style="--cc:#5b8a2d"><div class="ph ph-green"><img src="Assets%20Folder/blog-sanpada-2.jpg" alt="" loading="lazy" /></div><div><small>CAMPAIGN 01 &middot; ENVIRONMENT</small><h3>Tree Planting &amp; Nature Restoration</h3><span>View campaign <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span></div></a>
+        <a class="cd-more-card" href="campaign-learning.html" style="--cc:#c96d12"><div class="ph ph-warm"><img src="Assets%20Folder/classroom.jpg" alt="" loading="lazy" /></div><div><small>CAMPAIGN 03 &middot; EDUCATION</small><h3>Learning &amp; Digital Literacy</h3><span>View campaign <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span></div></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-badge sm"><img src="Assets%20Folder/logo.png" alt="" onerror="this.remove()" /><span class="logo-fallback">🌍</span></span><span>Earthmai Foundation</span></div>
+        <p>A pan-India movement for the environment, education and wellbeing — from reforested coastlines to classrooms and calmer minds.</p>
+        <p class="mono small"><b>REGISTERED 80G &amp; 12A &nbsp;·&nbsp; CSR-1 CERTIFIED</b></p>
+        <div class="socials"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Twitter / X">tw</a><a href="#" aria-label="Facebook">fb</a><a href="#" aria-label="YouTube">yt</a><a href="#" aria-label="Instagram">ig</a></div>
+      </div>
+      <div><h5 class="mono">EXPLORE</h5><ul><li><a href="about.html">About Us</a></li><li><a href="what-we-do.html">What We Do</a></li><li><a href="campaigns.html" class="active">Campaigns</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="blog.html">Blog</a></li></ul></div>
+      <div><h5 class="mono">GET INVOLVED</h5><ul><li><a href="get-involved.html#volunteer">Volunteer</a></li><li><a href="get-involved.html#csr">CSR Partnerships</a></li><li><a href="get-involved.html#donor">Donate</a></li></ul></div>
+      <div><h5 class="mono">RESOURCES</h5><ul><li><a href="get-involved.html#donor">Request 80G Receipt</a></li><li><a href="annual-reports.html">Annual Reports</a></li><li><a href="index.html#achievements">Impact Data</a></li><li><a href="faq.html">FAQs</a></li></ul></div>
+      <div class="footer-contact">
+        <h5 class="mono"><a href="contact.html" style="text-decoration: none">CONTACT</a></h5>
+        <p class="ci"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>C/506, Patidar Complex, Kannamwara Nagar No. 2, MHADA Layout, Near Vikas High School, Vikhroli-East, Mumbai-400083</span></p>
+        <p class="ci"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:earthmaifoundation@gmail.com">earthmaifoundation@gmail.com</a></p>
+        <p class="ci mono"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>+91 97697 07324<br />+91 80977 00661</span></p>
+      </div>
+    </div>
+    <div class="container footer-bottom mono">
+      <span>© <span id="year">2025</span> Earthmai Foundation. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a> · <a href="#">Financial Disclosures</a></span>
+    </div>
+  </footer>
+
+    <!-- ============ DONATE POPUP ============ -->
+    <div class="dn-overlay" id="donatePopup" role="dialog" aria-modal="true" aria-labelledby="dnTitle" hidden>
+      <div class="dn-card">
+        <button type="button" class="dn-close" data-dn-close aria-label="Close">×</button>
+
+        <!-- Step 1: donation form -->
+        <form id="dnForm" novalidate>
+          <div class="dn-logo"><img src="Assets%20Folder/logo.png" alt="" onerror="this.remove()" /><span aria-hidden="true">🌍</span></div>
+          <h2 class="dn-title" id="dnTitle">Donate us</h2>
+          <p class="dn-sub">Make Donation<i>|</i>Support Earthmai</p>
+
+          <div class="dn-row-head">
+            <span class="dn-label" id="dnAmtLabel">AMOUNT</span>
+            <span class="dn-chip">✓ 80G Tax Exemption Eligible with T&amp;C</span>
+          </div>
+          <div class="dn-amounts" role="radiogroup" aria-labelledby="dnAmtLabel">
+            <label class="dn-amt"><input type="radio" name="preset" value="500" />₹500</label>
+            <label class="dn-amt"><input type="radio" name="preset" value="1000" checked />₹1,000</label>
+            <label class="dn-amt"><input type="radio" name="preset" value="2500" />₹2,500</label>
+          </div>
+          <div class="dn-custom">
+            <input class="dn-input" name="custom" inputmode="numeric" autocomplete="off" placeholder="Enter Custom Amount [₹]" aria-label="Custom amount in rupees" />
+            <span class="dn-err" aria-live="polite"></span>
+          </div>
+
+          <div class="dn-fields">
+            <label class="dn-field"><span>Name:</span><input class="dn-input" name="name" autocomplete="name" placeholder="Full name" /><span class="dn-err" aria-live="polite"></span></label>
+            <label class="dn-field"><span>Email:</span><input class="dn-input" name="email" type="email" autocomplete="email" placeholder="name@example.com" /><span class="dn-err" aria-live="polite"></span></label>
+            <label class="dn-field"><span>Phone:</span><input class="dn-input" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" /><span class="dn-err" aria-live="polite"></span></label>
+            <label class="dn-field"><span>PAN No:</span><input class="dn-input" name="pan" maxlength="10" autocomplete="off" placeholder="ABCDE1234F" style="text-transform: uppercase" /><span class="dn-err" aria-live="polite"></span></label>
+          </div>
+          <p class="dn-note"><b>*</b> Required for 80G tax exemption receipt</p>
+
+          <button class="dn-pay" type="submit">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 7.5-2" /></svg>
+            <span id="dnPayText">Confirm to pay securely</span>
+          </button>
+          <p class="dn-form-err" id="dnFormErr" role="alert"></p>
+          <p class="dn-secure">Secured by <b>Razorpay</b> · Card, UPI, Netbanking &amp; Wallets accepted</p>
+          <div class="dn-badges" aria-hidden="true"><span>UPI</span><span>VISA</span><span>MASTERCARD</span><span>NETBANKING</span></div>
+        </form>
+
+        <!-- Step 2: thank you -->
+        <div class="dn-thanks" id="dnThanks" hidden>
+          <div class="dn-tick"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg></div>
+          <h3 id="dnThanksTitle" tabindex="-1">Thank you so much</h3>
+          <p class="dn-lead">Your donation means a lot to us!</p>
+          <div class="dn-txn">
+            <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align: -2px"><circle cx="12" cy="12" r="11" fill="#5b8a2d" /><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" /></svg>
+              Txn ID: <code id="dnTxn"></code></span>
+            <span class="eligible" id="dnEligible">80G Eligible (50% Tax Relief)</span>
+            <span class="status" id="dnStatus">Status: Success</span>
+          </div>
+          <div class="dn-btns">
+            <button type="button" class="dn-btn" data-dn-close><span aria-hidden="true">←</span> Back</button>
+            <button type="button" class="dn-btn solid" id="dnReceipt">80G receipt
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+            </button>
+          </div>
+          <div class="dn-share">
+            <p>SHARE YOUR IMPACT WITH THE WORLD</p>
+            <div class="dn-share-row">
+              <button type="button" data-dn-share="linkedin" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v18H3zm4.2 7.4V17h2.1v-6.6zm1-3.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm3.3 3.4V17h2.1v-3.5c0-1 .5-1.6 1.3-1.6s1.2.6 1.2 1.6V17h2.1v-3.9c0-1.9-1.1-2.8-2.5-2.8-1 0-1.7.5-2 1v-.9z" /></svg>IN</button>
+              <button type="button" data-dn-share="x" aria-label="Post on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z" /></svg>POST</button>
+              <button type="button" data-dn-share="whatsapp" aria-label="Send on WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.2z" stroke-linejoin="round" /><path d="M9 8.3c.2-.5.5-.5.8-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.4.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.6.7c.3.1.3.3.3.5 0 .9-.7 1.8-1.7 1.9-.8.1-1.8 0-3.5-.9-2-1.1-3.6-3.3-3.9-4.3-.3-.9 0-1.7.4-2.2z" fill="currentColor" stroke="none" /></svg>SEND</button>
+            </div>
+          </div>
+          <p class="dn-foot" id="dnFoot"></p>
+        </div>
+      </div>
+    </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- Toast ---------- */
+      const toastEl = $("#toast");
+      let toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+      }
+
+      /* ---------- Hamburger menu ---------- */
+      const drawer = $("#drawer"), backdrop = $("#drawerBackdrop"), menuBtn = $("#menuBtn");
+      function setDrawer(open) {
+        if (open === drawer.classList.contains("open")) return;
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("show", open);
+        document.body.classList.toggle("menu-open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+        drawer.setAttribute("aria-hidden", String(!open));
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        $$("a", drawer).forEach((a) => (a.tabIndex = open ? 0 : -1));
+        if (open) setTimeout(() => $(".menu-link", drawer).focus({ preventScroll: true }), 50);
+      }
+      $$("a", drawer).forEach((a) => (a.tabIndex = -1));
+      menuBtn.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+      backdrop.addEventListener("click", () => setDrawer(false));
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer || e.target.classList.contains("container")) { setDrawer(false); return; }
+        if (e.target.closest("a")) setDrawer(false);
+      });
+
+      /* ---------- "Coming soon" links ---------- */
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-soon]");
+        if (a) { e.preventDefault(); toast(`${a.dataset.soon} — coming soon!`); }
+      });
+
+      /* ---------- Escape closes the menu ---------- */
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) { setDrawer(false); menuBtn.focus(); }
+      });
+      /* ---------- Search ---------- */
+      const searchMap = [
+        { keys: ["tree", "plant", "forest", "environment", "mangrove", "miyawaki"], target: "#environment" },
+        { keys: ["school", "class", "education", "teach", "student", "ambassador"], target: "#education" },
+        { keys: ["yoga", "wellness", "mind", "health", "breath"], target: "#wellness" },
+        { keys: ["beach", "coast", "clean", "plastic", "ocean", "versova", "juhu"], target: "#beach" },
+        { keys: ["about", "story", "trustee", "founder", "mission", "vision"], target: "about.html" },
+        { keys: ["score", "earthzoe", "volunteer", "impact", "event"], target: "index.html#score" },
+        { keys: ["contact", "address", "email", "phone"], target: "#contact" },
+      ];
+      $("#searchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = $("#searchInput").value.trim().toLowerCase();
+        if (!q) return;
+        const hit = searchMap.find((m) => m.keys.some((k) => q.includes(k) || k.includes(q)));
+        if (!hit) return toast(`No results for "${q}". Try "trees", "beach" or "yoga".`);
+        if (hit.target.startsWith("#")) $(hit.target).scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+        else location.href = hit.target;
+      });
+
+      /* ---------- Scroll reveal ---------- */
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revealObs.unobserve(en.target); } });
+      }, { threshold: 0.15 });
+      $$(".reveal").forEach((el) => revealObs.observe(el));
+
+      $("#year").textContent = new Date().getFullYear();
+    })();
+  </script>
+<script>
+      /* =========================================================
+         Donate popup — opens from any element with data-open-donate
+         ========================================================= */
+      (() => {
+        "use strict";
+
+        // Set to false once your real Razorpay keys are in server/.env
+        const DEMO_MODE = true;
+
+        const ORG = {
+          name: "Earthmai Foundation",
+          address: "C/506, Patidar Complex, Kannamwara Nagar No. 2, MHADA Layout, Near Vikas High School, Vikhroli-East, Mumbai-400083",
+          email: "earthmaifoundation@gmail.com",
+          phone: "+91 97697 07324",
+          reg80G: "[80G registration no. — add before going live]",
+          reg12A: "[12A registration no. — add before going live]",
+        };
+
+        const pop = document.getElementById("donatePopup");
+        if (!pop) return;
+        const q = (s) => pop.querySelector(s);
+        const form = q("#dnForm");
+        const thanks = q("#dnThanks");
+        const payBtn = q(".dn-pay");
+        const field = (n) => form.elements.namedItem(n);
+        const presets = [...form.querySelectorAll('input[name="preset"]')];
+        const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
+        let lastFocus = null;
+        let donation = null;
+
+        /* ---------- open / close ---------- */
+        function openDonate() {
+          lastFocus = document.activeElement;
+          form.hidden = false;
+          thanks.hidden = true;
+          q("#dnFormErr").textContent = "";
+          pop.hidden = false;
+          document.body.style.overflow = "hidden";
+          updatePayText();
+          setTimeout(() => (form.querySelector('input[name="preset"]:checked') || field("custom")).focus(), 30);
+        }
+        function closeDonate() {
+          pop.hidden = true;
+          document.body.style.overflow = "";
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        document.addEventListener("click", (e) => {
+          const trigger = e.target.closest("[data-open-donate]");
+          if (!trigger) return;
+          e.preventDefault();
+          openDonate();
+        });
+        pop.addEventListener("click", (e) => {
+          if (e.target === pop || e.target.closest("[data-dn-close]")) closeDonate();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (pop.hidden) return;
+          if (e.key === "Escape") closeDonate();
+          if (e.key === "Tab") {
+            // keep keyboard focus inside the popup
+            const items = [...pop.querySelectorAll("button, input, a[href]")].filter((el) => el.offsetParent !== null && !el.disabled);
+            const first = items[0], last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+
+        /* ---------- amount ---------- */
+        function amount() {
+          const typed = field("custom").value.replace(/[^\d]/g, "");
+          if (typed) return Number(typed);
+          const picked = presets.find((r) => r.checked);
+          return picked ? Number(picked.value) : 0;
+        }
+        function updatePayText() {
+          const a = amount();
+          q("#dnPayText").textContent = a ? `Confirm to pay ${rupees(a)} securely` : "Confirm to pay securely";
+        }
+        presets.forEach((r) => r.addEventListener("change", () => {
+          field("custom").value = "";
+          showError("custom", "");
+          updatePayText();
+        }));
+        field("custom").addEventListener("input", () => {
+          if (field("custom").value.trim()) presets.forEach((r) => (r.checked = false));
+          updatePayText();
+        });
+
+        /* ---------- validation: check on leaving a field, clear as soon as it's fixed ---------- */
+        const rules = {
+          custom: (v) => {
+            if (!v.trim()) return amount() ? "" : "Choose an amount or enter your own.";
+            if (!/^\s*₹?\s*[\d,]+\s*$/.test(v)) return "Enter the amount in whole rupees, e.g. 750.";
+            const n = amount();
+            if (n < 100) return "The minimum donation is ₹100.";
+            if (n > 1000000) return "For donations above ₹10,00,000 please email us.";
+            return "";
+          },
+          name: (v) => (v.trim().length < 2 ? "Please enter your full name." : ""),
+          email: (v) => !v.trim() ? "Please enter your email." : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid email, like name@example.com.",
+          phone: (v) => {
+            const d = v.replace(/\D/g, "").replace(/^91(?=\d{10}$)/, "");
+            if (!d) return "Please enter your phone number.";
+            return /^[6-9]\d{9}$/.test(d) ? "" : "Enter a 10-digit Indian mobile number.";
+          },
+          pan: (v) => !v.trim() ? "" : /^[A-Z]{5}\d{4}[A-Z]$/.test(v.trim().toUpperCase()) ? "" : "PAN looks like ABCDE1234F.",
+        };
+        function showError(name, msg) {
+          const input = field(name);
+          const holder = input.closest(".dn-field, .dn-custom");
+          holder.querySelector(".dn-err").textContent = msg;
+          holder.classList.toggle("bad", Boolean(msg));
+          input.setAttribute("aria-invalid", String(Boolean(msg)));
+        }
+        const check = (name) => { const msg = rules[name](field(name).value); showError(name, msg); return !msg; };
+        Object.keys(rules).forEach((name) => {
+          field(name).addEventListener("blur", () => check(name));
+          field(name).addEventListener("input", () => {
+            if (field(name).closest(".bad")) check(name);
+          });
+        });
+        presets.forEach((r) => r.addEventListener("change", () => check("custom")));
+
+        /* ---------- payment via Razorpay ---------- */
+        async function startPayment(d) {
+          if (DEMO_MODE) {
+            return window.openRazorpayDemo(d.amount, d.name, d.email || d.phone);
+          }
+
+          // 1. Create order on the backend
+          const orderRes = await fetch("/api/create-order", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              amount: d.amount,
+              name: d.name,
+              email: d.email,
+              phone: d.phone,
+              pan: d.pan,
+            }),
+          });
+          if (!orderRes.ok) {
+            const err = await orderRes.json().catch(() => ({}));
+            throw new Error(err.error || "Could not create order. Please try again.");
+          }
+          const order = await orderRes.json();
+
+          // 2. Open Razorpay Checkout
+          return new Promise((resolve, reject) => {
+            const options = {
+              key: order.key_id,
+              amount: order.amount,
+              currency: order.currency,
+              order_id: order.id,
+              name: "Earthmai Foundation",
+              description: "Donation to Earthmai Foundation",
+              image: "Assets%20Folder/logo.png",
+              prefill: {
+                name: d.name,
+                email: d.email,
+                contact: d.phone,
+              },
+              notes: {
+                pan: d.pan || "",
+              },
+              theme: {
+                color: "#e5841f",
+              },
+              method: {
+                upi: true,
+                card: true,
+                netbanking: true,
+                wallet: true,
+                paylater: false,
+                emi: false,
+              },
+              handler: async function (response) {
+                // 3. Verify payment on the backend
+                try {
+                  const verifyRes = await fetch("/api/verify-payment", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }),
+                  });
+                  const result = await verifyRes.json();
+                  if (result.success) {
+                    resolve({ id: result.payment_id, demo: false });
+                  } else {
+                    reject(new Error(result.error || "Payment verification failed."));
+                  }
+                } catch (err) {
+                  reject(new Error("Payment verification failed. Please contact us."));
+                }
+              },
+              modal: {
+                ondismiss: function () {
+                  reject(new Error("Payment was cancelled."));
+                },
+              },
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.on("payment.failed", function (response) {
+              reject(new Error(response.error.description || "Payment failed. Please try again."));
+            });
+            rzp.open();
+          });
+        }
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          q("#dnFormErr").textContent = "";
+          const bad = Object.keys(rules).filter((name) => !check(name));
+          if (bad.length) { field(bad[0]).focus(); return; }
+          donation = {
+            amount: amount(),
+            name: field("name").value.trim(),
+            email: field("email").value.trim(),
+            phone: field("phone").value.trim(),
+            pan: field("pan").value.trim().toUpperCase(),
+            date: new Date(),
+          };
+          payBtn.disabled = true;
+          q("#dnPayText").textContent = "Processing…";
+          try {
+            const result = await startPayment(donation);
+            donation.txn = result.id;
+            donation.demo = Boolean(result.demo);
+            showThanks();
+          } catch (err) {
+            q("#dnFormErr").textContent = err.message || "The payment wasn't completed. Please try again.";
+          } finally {
+            payBtn.disabled = false;
+            updatePayText();
+          }
+        });
+
+        /* ---------- thank you ---------- */
+        function showThanks() {
+          q("#dnTxn").textContent = "#" + donation.txn;
+          q("#dnEligible").hidden = !donation.pan;
+          const status = q("#dnStatus");
+          status.textContent = donation.demo ? "Status: Demo — no payment was taken" : "Status: Success";
+          status.classList.toggle("demo", donation.demo);
+          const receiptBtn = q("#dnReceipt");
+          receiptBtn.disabled = !donation.pan;
+          receiptBtn.title = donation.pan ? "" : "Add your PAN to get an 80G receipt";
+          const foot = q("#dnFoot");
+          foot.textContent = "";
+          foot.append(
+            donation.demo
+              ? "Demo mode: the payment gateway isn't connected, so no money was charged and no email was sent. For queries, write to "
+              : "A receipt copy has also been dispatched to your registered email address. For queries, write to ",
+          );
+          const mail = document.createElement("a");
+          mail.href = "mailto:" + ORG.email;
+          mail.textContent = ORG.email;
+          foot.append(mail, ".");
+          form.hidden = true;
+          thanks.hidden = false;
+          form.reset();
+          updatePayText();
+          q("#dnThanksTitle").focus();
+        }
+
+        /* ---------- 80G receipt (opens the print dialog — choose "Save as PDF") ---------- */
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+        const ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+        const TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+        const two = (n) => (n < 20 ? ONES[n] : TENS[Math.floor(n / 10)] + (n % 10 ? " " + ONES[n % 10] : ""));
+        const three = (n) => (n >= 100 ? ONES[Math.floor(n / 100)] + " Hundred" + (n % 100 ? " " + two(n % 100) : "") : two(n));
+        function inWords(n) {
+          const lakh = Math.floor(n / 1e5), thousand = Math.floor((n % 1e5) / 1e3), rest = n % 1e3;
+          return [lakh && two(lakh) + " Lakh", thousand && two(thousand) + " Thousand", rest && three(rest)].filter(Boolean).join(" ") || "Zero";
+        }
+        function receiptHtml(d) {
+          const date = d.date.toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
+          const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+          return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Beach &amp; Coastal Cleanups &mdash; Campaigns &mdash; Earthmai Foundation</title><style>
+            body{font-family:Arial,Helvetica,sans-serif;color:#0e3a4b;margin:40px;position:relative}
+            h1{margin:0;font-size:22px}.addr{font-size:12px;color:#5d7f86;margin:4px 0 24px}
+            h2{font-size:16px;letter-spacing:.08em;border-top:2px solid #0e3a4b;border-bottom:2px solid #0e3a4b;padding:8px 0;margin:0 0 18px}
+            table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;width:34%;color:#5d7f86;font-weight:600}
+            th,td{padding:8px 6px;border-bottom:1px solid #e4d8bd}.note{font-size:12px;color:#5d7f86;margin-top:22px;line-height:1.6}
+            .sign{margin-top:56px;text-align:right;font-size:13px}.sign span{display:inline-block;border-top:1px solid #0e3a4b;padding-top:6px;min-width:200px;text-align:center}
+            .demo{position:fixed;top:40%;left:0;right:0;text-align:center;transform:rotate(-20deg);font-size:46px;font-weight:700;color:rgba(210,59,48,.18)}
+          <\/style><\/head><body>
+            ${d.demo ? '<div class="demo">SPECIMEN — DEMO<br>NOT A VALID RECEIPT</div>' : ""}
+            <h1>${esc(ORG.name)}</h1>
+            <p class="addr">${esc(ORG.address)}<br>${esc(ORG.email)} · ${esc(ORG.phone)}</p>
+            <h2>DONATION RECEIPT — SECTION 80G</h2>
+            <table>
+              ${row("Receipt / Txn ID", esc(d.txn))}
+              ${row("Date", esc(date))}
+              ${row("Donor name", esc(d.name))}
+              ${row("PAN", esc(d.pan))}
+              ${row("Email", esc(d.email))}
+              ${row("Phone", esc(d.phone))}
+              ${row("Amount", "₹" + d.amount.toLocaleString("en-IN") + " (Rupees " + inWords(d.amount) + " Only)")}
+              ${row("Mode of payment", "Online")}
+            </table>
+            <p class="note">80G registration: ${esc(ORG.reg80G)}<br>12A registration: ${esc(ORG.reg12A)}<br>
+              Donations to ${esc(ORG.name)} are eligible for deduction under Section 80G of the Income Tax Act, 1961, subject to the conditions specified therein.</p>
+            <p class="sign"><span>Authorised Signatory</span></p>
+          <\/body><\/html>`;
+        }
+        q("#dnReceipt").addEventListener("click", () => {
+          if (!donation || !donation.pan) return;
+          const frame = document.createElement("iframe");
+          frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+          frame.srcdoc = receiptHtml(donation);
+          frame.onload = () => {
+            frame.contentWindow.focus();
+            frame.contentWindow.print();
+            setTimeout(() => frame.remove(), 60000);
+          };
+          document.body.appendChild(frame);
+        });
+
+        /* ---------- share ---------- */
+        q(".dn-share-row").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-dn-share]");
+          if (!b) return;
+          const url = new URL("index.html", location.href).href;
+          const text = "I just supported Earthmai Foundation's work for forests, classrooms, wellness and clean coastlines. 🌱 Join me!";
+          const targets = {
+            linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+            x: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+            whatsapp: `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`,
+          };
+          window.open(targets[b.dataset.dnShare], "_blank", "noopener,width=640,height=560");
+        });
+      })();
+    </script>
+  </body>
+</html>

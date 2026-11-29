@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Profile — Earthmai Foundation</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream: #fdf6e6; --paper: #fffaf0; --panel: #f4ecd6; --line: #e4d8bd;
+      --teal: #0e3a4b; --teal-2: #1d4b57; --muted: #5d7f86;
+      --orange: #e5841f; --orange-dark: #c96d12; --red: #d23b30; --green: #5b8a2d; --green-2: #6a9632;
+      --serif: "Fraunces", Georgia, serif; --sans: "Rubik", system-ui, sans-serif; --mono: "Rubik", system-ui, sans-serif;
+      --ease: cubic-bezier(.22, .8, .24, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--sans); color: var(--teal); background: var(--cream); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    .mono { font-family: var(--mono); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    .close-x { position: fixed; top: 24px; left: 24px; z-index: 20; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 6px; background: var(--orange); color: #fff; font: 400 26px var(--sans); text-decoration: none; box-shadow: 0 8px 18px -10px var(--orange); transition: background .2s, transform .2s var(--ease); }
+    .close-x:hover { background: var(--orange-dark); transform: scale(1.05); }
+    .wrap { width: min(1088px, 100% - 48px); margin: 0 auto; padding: 108px 0 64px; display: grid; gap: 32px; }
+    .box { background: var(--paper); border: 2px solid var(--teal); animation: rise .6s var(--ease) both; }
+    .box:nth-child(2) { animation-delay: .06s; } .box:nth-child(3) { animation-delay: .12s; } .box:nth-child(4) { animation-delay: .18s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    .tag { font: 600 11px var(--mono); letter-spacing: .06em; color: var(--muted); }
+
+    /* ---------- identity ---------- */
+    .id { display: grid; grid-template-columns: 322px minmax(0, 1fr); gap: 32px; padding: 28px; }
+    .photo { border: 2px solid var(--teal); background: var(--panel); }
+    .photo-img { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: linear-gradient(160deg, #e8dcc0, #cbb995); display: grid; place-items: center; }
+    .photo-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .photo-img .initials { font: 700 96px var(--serif); color: rgba(14, 58, 75, .45); }
+    .photo-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-top: 2px solid var(--teal); font: 600 11px var(--mono); letter-spacing: .04em; }
+    .photo-bar label { cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+    .photo-bar label:hover { color: var(--orange-dark); }
+    .photo-bar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .photo-bar span { display: inline-flex; align-items: center; gap: 5px; color: var(--green); }
+    .photo-bar span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .steward { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding: 12px; border: 2px solid var(--teal); background: var(--panel); }
+    .steward small { display: block; font: 10.5px var(--mono); letter-spacing: .06em; color: var(--muted); }
+    .steward b { font: 700 12px var(--mono); }
+    .steward em { padding: 2px 7px; background: var(--green-2); color: #fff; font: normal 700 10px var(--mono); letter-spacing: .06em; }
+
+    .id-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 16px; border-bottom: 2px solid var(--teal); }
+    .id-head h1 { margin: 8px 0 2px; font: 800 clamp(32px, 4.4vw, 48px)/1.05 var(--serif); letter-spacing: -.02em; }
+    .handle { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font: 600 13px var(--mono); }
+    .handle span { display: inline-flex; align-items: center; gap: 5px; color: var(--green); }
+    .edit-btn { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 2px solid var(--teal); border-radius: 4px; background: var(--panel); font: 700 12px var(--mono); letter-spacing: .04em; }
+    .edit-btn:hover { background: var(--teal); color: #fff; }
+    .bio { margin-top: 28px; padding: 18px 18px 16px; border: 2px solid var(--teal); background: #fff; }
+    .bio p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: #234652; white-space: pre-line; }
+    .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+    .twin > div { min-width: 0; padding: 14px; border: 2px solid var(--teal); background: #fff; }
+    .twin .val { display: block; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 14px var(--mono); }
+    .twin a.val { text-underline-offset: 3px; }
+    .twin a.val:hover { color: var(--orange-dark); }
+    .strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: 28px; padding: 12px 14px; border: 2px dashed #9fb0b3; font: 11.5px var(--mono); letter-spacing: .04em; color: var(--muted); }
+    .strip b { font-weight: 600; color: var(--teal); }
+    .strip a { color: var(--orange-dark); font-weight: 600; text-decoration: none; }
+    .strip a:hover { text-decoration: underline; }
+
+    /* ---------- impact ---------- */
+    .impact { padding: 28px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-bottom: 14px; border-bottom: 2px solid var(--teal); }
+    .sec-head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 800 clamp(20px, 2.4vw, 26px) var(--serif); letter-spacing: .02em; text-transform: uppercase; }
+    .sec-head h2::before { content: ""; width: 14px; height: 14px; background: var(--teal); }
+    .pill { padding: 4px 10px; border: 2px solid var(--teal); background: var(--panel); font: 700 11px var(--mono); letter-spacing: .04em; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 24px; }
+    .stat { padding: 18px 20px 20px; border: 2px solid var(--teal); background: #fff; }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+    .stat-top i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+    .stat b { display: block; margin: 16px 0 6px; font: 800 clamp(38px, 5vw, 52px)/1 var(--serif); letter-spacing: -.02em; }
+    .badges { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 22px; padding: 16px 18px; border: 2px solid var(--teal); background: var(--panel); }
+    .badges b { display: block; margin-top: 2px; font: 800 21px var(--serif); }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .bdg { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--c); background: var(--bg); font: 700 12px var(--mono); box-shadow: 3px 3px 0 var(--c); }
+
+    /* ---------- activity ---------- */
+    .act-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 24px; border-bottom: 2px solid var(--teal); background: var(--panel); font: 600 11.5px var(--mono); letter-spacing: .04em; }
+    .act-top span:last-child { color: var(--green); }
+    .act .sec-head { padding: 20px 28px; border-bottom: 2px solid var(--teal); }
+    .act table { width: 100%; border-collapse: collapse; }
+    .act th { padding: 14px 24px; background: var(--panel); text-align: left; font: 600 11.5px var(--mono); letter-spacing: .04em; border-right: 2px solid var(--teal); }
+    .act th:last-child { border-right: 0; text-align: center; }
+    .act td { padding: 18px 24px; border-top: 2px solid var(--teal); border-right: 2px solid var(--teal); font-size: 14.5px; }
+    .act td:first-child { font: 700 13px var(--mono); white-space: nowrap; }
+    .act td:last-child { border-right: 0; text-align: center; }
+    .type { display: inline-block; padding: 2px 10px; border: 1.5px solid var(--teal); font: 600 11.5px var(--mono); white-space: nowrap; }
+    .type.don { background: #fff; }
+    .type.vol { background: #eef3df; }
+    .row-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 2px solid var(--teal); border-radius: 4px; background: #fff; font: 700 11.5px var(--mono); white-space: nowrap; text-decoration: none; }
+    .row-btn:hover { background: var(--teal); color: #fff; }
+    .act-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 10px 24px; border-top: 2px solid var(--teal); background: var(--panel); font: 11.5px var(--mono); color: var(--muted); }
+
+    /* ---------- quick actions ---------- */
+    .quick { padding: 28px; }
+    .qa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 16px; margin-top: 16px; }
+    .qa { display: flex; align-items: center; gap: 16px; padding: 18px; border: 2px solid var(--c); background: #fff; font: 700 15px var(--mono); color: var(--tc, var(--teal)); text-decoration: none; text-align: left; transition: background .2s, transform .2s var(--ease); }
+    .qa:hover { background: var(--hover, #f7f2e4); transform: translateY(-2px); }
+    .qa i { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 2px solid var(--c); background: var(--ibg, #fff); font: normal 700 14px var(--mono); }
+    .qa em { margin-left: auto; font-style: normal; }
+    .secure { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-top: 20px; padding: 10px 14px; border: 2px solid var(--teal); background: var(--panel); font: 600 11px var(--mono); letter-spacing: .04em; }
+    .secure span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+    .secure span:first-child::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .secure span:last-child { color: var(--muted); font-weight: 500; }
+
+    /* ---------- dialogs ---------- */
+    .dlg { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(14, 58, 75, .55); backdrop-filter: blur(3px); }
+    .dlg[hidden] { display: none; }
+    .dlg-card { position: relative; width: min(520px, 100%); max-height: calc(100vh - 32px); overflow-y: auto; padding: 28px 26px 24px; background: var(--paper); border: 2px solid var(--teal); box-shadow: 8px 8px 0 var(--teal); animation: rise .35s var(--ease); }
+    .dlg-card h2 { margin: 0 0 6px; font: 800 24px var(--serif); outline: none; }
+    .dlg-card p { margin: 0 0 14px; font-size: 14.5px; color: #2d4a50; }
+    .dlg-x { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: 2px solid var(--teal); background: #fff; font-size: 16px; }
+    .dlg-x:hover { background: var(--teal); color: #fff; }
+    .f { display: grid; gap: 6px; margin-bottom: 14px; }
+    .f > span { font: 700 11.5px var(--mono); letter-spacing: .06em; }
+    .f input, .f textarea { width: 100%; padding: 10px 12px; border: 2px solid #b9c6c8; background: #fff; font: 14.5px var(--sans); color: var(--teal); }
+    .f textarea { min-height: 96px; resize: vertical; }
+    .f input:focus, .f textarea:focus { outline: none; border-color: var(--teal); }
+    .f.bad input, .f.bad textarea { border-color: var(--red); }
+    .f small { font-size: 12px; font-weight: 600; color: var(--red); }
+    .f small:empty { display: none; }
+    .f .count { justify-self: end; font: 11px var(--mono); color: var(--muted); font-weight: 400; }
+    .dlg-btns { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .btn { padding: 10px 18px; border: 2px solid var(--teal); background: #fff; font: 700 13px var(--mono); letter-spacing: .04em; text-decoration: none; }
+    .btn:hover { background: var(--teal); color: #fff; }
+    .btn.solid { background: var(--teal); color: #fff; }
+    .btn.solid:hover { background: var(--teal-2); }
+    .btn.warn { border-color: var(--orange); background: var(--orange); color: #fff; }
+    .btn.danger { border-color: var(--red); background: var(--red); color: #fff; }
+    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; z-index: 60; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; padding: 12px 18px; border-radius: 6px; background: var(--teal); color: #fff; font-size: 14px; transition: all .35s var(--ease); }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* =========================================================
+       APPEARANCE REFINEMENTS — softer shadows, rounded corners,
+       lighter borders and nicer interactions (same colours & layout)
+       ========================================================= */
+    :root {
+      --r-lg: 18px; --r-md: 12px; --r-sm: 10px;
+      --edge: rgba(14, 58, 75, 0.13);        /* soft teal hairline for cards & panels */
+      --edge-strong: rgba(14, 58, 75, 0.3);  /* a touch stronger for buttons & tags */
+      --hair: rgba(14, 58, 75, 0.16);
+      --sh-1: 0 1px 2px rgba(14, 58, 75, 0.06), 0 2px 6px rgba(14, 58, 75, 0.05);
+      --sh-2: 0 1px 2px rgba(14, 58, 75, 0.06), 0 10px 24px -12px rgba(14, 58, 75, 0.28);
+      --sh-3: 0 2px 4px rgba(14, 58, 75, 0.06), 0 24px 48px -20px rgba(14, 58, 75, 0.35);
+      --ring: 0 0 0 3px rgba(229, 132, 31, 0.45);
+    }
+    body {
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(229, 132, 31, 0.07), transparent 60%),
+        radial-gradient(800px 600px at 100% 30%, rgba(106, 150, 50, 0.06), transparent 60%),
+        var(--cream);
+      background-attachment: fixed;
+    }
+    :where(a, button, input, textarea, label):focus-visible { outline: none; box-shadow: var(--ring); }
+
+    .close-x { border-radius: 14px; box-shadow: 0 10px 22px -10px rgba(229, 132, 31, 0.9), inset 0 -2px 0 rgba(0, 0, 0, 0.08); }
+    .close-x:hover { transform: translateY(-2px) scale(1.03); }
+
+    /* main cards */
+    .box { border: 1.5px solid var(--edge); border-radius: var(--r-lg); box-shadow: var(--sh-3); overflow: hidden; }
+
+    /* identity */
+    .photo { border: 1.5px solid var(--edge); border-radius: var(--r-md); overflow: hidden; box-shadow: var(--sh-2); }
+    .photo-img img { transition: transform 0.6s var(--ease); }
+    .photo:hover .photo-img img { transform: scale(1.03); }
+    .photo-bar { border-top: 1.5px solid var(--edge); }
+    .photo-bar label { border-radius: 4px; }
+    .steward { border: 1.5px solid var(--edge); border-radius: var(--r-md); box-shadow: var(--sh-1); }
+    .steward em { border-radius: 999px; padding: 3px 9px; box-shadow: 0 4px 10px -6px var(--green-2); }
+    .id-head { border-bottom: 1.5px solid var(--edge); }
+    .edit-btn { border: 1.5px solid var(--edge-strong); border-radius: var(--r-sm); box-shadow: var(--sh-1); transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease); }
+    .edit-btn:hover { box-shadow: var(--sh-2); transform: translateY(-1px); }
+    .bio, .twin > div { border: 1.5px solid var(--edge); border-radius: var(--r-md); box-shadow: var(--sh-1); }
+    .twin > div { transition: box-shadow 0.25s, transform 0.25s var(--ease); }
+    .twin > div:hover { box-shadow: var(--sh-2); transform: translateY(-2px); }
+    .strip { border: 1.5px dashed rgba(14, 58, 75, 0.22); border-radius: var(--r-md); background: rgba(255, 255, 255, 0.45); }
+
+    /* impact */
+    .sec-head { border-bottom: 1.5px solid var(--edge); }
+    .sec-head h2::before { border-radius: 4px; }
+    .pill { border: 1.5px solid var(--edge-strong); border-radius: 999px; padding: 4px 12px; box-shadow: var(--sh-1); }
+    .stat { border: 1.5px solid var(--edge); border-radius: var(--r-md); background: linear-gradient(180deg, #fff 0%, #fffcf5 100%); box-shadow: var(--sh-2); transition: box-shadow 0.25s, transform 0.25s var(--ease); }
+    .stat:hover { box-shadow: var(--sh-3); transform: translateY(-3px); }
+    .stat-top { border-bottom-color: var(--hair); }
+    .stat-top i { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); }
+    .badges { border: 1.5px solid var(--edge); border-radius: var(--r-md); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), var(--sh-1); }
+    .bdg { border-width: 1.5px; border-color: color-mix(in srgb, var(--c) 55%, transparent); border-radius: 999px; padding: 6px 14px; box-shadow: 0 2px 0 var(--c), 0 10px 18px -12px var(--c); transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+    .bdg:hover { transform: translateY(-2px); box-shadow: 0 3px 0 var(--c), 0 14px 22px -12px var(--c); }
+
+    /* activity table */
+    .act-top { border-bottom: 1.5px solid var(--edge); }
+    .act .sec-head { border-bottom: 1.5px solid var(--edge); }
+    .act th { border-right: 1px solid var(--hair); border-bottom: 1.5px solid var(--edge); }
+    .act td { border-top: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+    .act tbody tr:first-child td { border-top: 0; }
+    .act tbody tr { transition: background 0.2s; }
+    .act tbody tr:hover { background: rgba(244, 236, 214, 0.45); }
+    .type { border: 1px solid var(--edge-strong); border-radius: 999px; padding: 3px 11px; }
+    .row-btn { border: 1.5px solid var(--edge-strong); border-radius: var(--r-sm); padding: 6px 12px; box-shadow: var(--sh-1); transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease); }
+    .row-btn:hover { box-shadow: var(--sh-2); transform: translateY(-1px); }
+    .act-foot { border-top: 1.5px solid var(--edge); }
+
+    /* quick actions */
+    .qa { border-width: 1.5px; border-color: color-mix(in srgb, var(--c) 32%, transparent); border-radius: var(--r-md); box-shadow: var(--sh-1); transition: background 0.2s, box-shadow 0.25s, transform 0.25s var(--ease); }
+    .qa:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: var(--sh-2); transform: translateY(-3px); }
+    .qa i { border-width: 1.5px; border-color: color-mix(in srgb, var(--c) 35%, transparent); border-radius: 8px; }
+    .qa em { transition: transform 0.25s var(--ease); }
+    .qa:hover em { transform: translateX(4px); }
+    .secure { border: 1.5px solid var(--edge); border-radius: var(--r-md); }
+
+    /* dialogs */
+    .dlg { background: rgba(14, 58, 75, 0.45); backdrop-filter: blur(6px); }
+    .dlg-card { border: 1.5px solid var(--edge); border-radius: var(--r-lg); box-shadow: 0 30px 70px -24px rgba(14, 58, 75, 0.55), 0 2px 6px rgba(14, 58, 75, 0.08); }
+    .dlg-x { border: 1.5px solid var(--edge-strong); border-radius: var(--r-sm); }
+    .f input, .f textarea { border: 1.5px solid #c9d3d4; border-radius: var(--r-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+    .f input:focus, .f textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(14, 58, 75, 0.12); }
+    .btn { border-width: 1.5px; border-color: var(--edge-strong); border-radius: var(--r-sm); box-shadow: var(--sh-1); transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease); }
+    .btn:not([disabled]):hover { box-shadow: var(--sh-2); transform: translateY(-1px); }
+
+    .toast { border-radius: var(--r-sm); box-shadow: var(--sh-3); }
+
+    @media (max-width: 900px) {
+      .act tbody tr { border-top: 1px solid var(--hair); }
+      .act tbody tr:first-child { border-top: 0; }
+    }
+
+    @media (max-width: 900px) {
+      .id { grid-template-columns: 1fr; }
+      .photo-wrap { max-width: 340px; }
+      .act thead { display: none; }
+      .act tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 18px; border-top: 2px solid var(--teal); }
+      .act td { padding: 0; border: 0 !important; text-align: left !important; }
+      .act td:nth-child(3) { grid-column: 1 / -1; }
+      .act td:last-child { grid-column: 2; grid-row: 1; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: calc(100% - 28px); padding-top: 92px; }
+      .close-x { top: 16px; left: 14px; width: 46px; height: 46px; }
+      .id, .impact, .quick { padding: 18px; }
+      .id-head { flex-direction: column; }
+      .twin, .stats, .qa-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* ---------- Close button: compact pill, aligned with the cards, stays at the top while scrolling ---------- */
+    .topbar { position: sticky; top: 0; z-index: 30; width: min(1088px, 100% - 48px); margin: 0 auto; padding-top: 20px; pointer-events: none; }
+    .close-x {
+      position: static; pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      width: auto; height: 42px; padding: 0 18px 0 14px;
+      border-radius: 999px; background: var(--orange); color: #fff;
+      font: 700 12.5px var(--mono); letter-spacing: 0.1em; text-decoration: none;
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.1), 0 1px 2px rgba(201, 109, 18, 0.35), 0 10px 22px -12px rgba(201, 109, 18, 0.9);
+      transform: none; transition: background 0.2s, box-shadow 0.2s, transform 0.2s var(--ease);
+    }
+    .close-x svg { width: 17px; height: 17px; flex: none; transition: transform 0.35s var(--ease); }
+    .close-x:hover { background: var(--orange-dark); transform: translateY(-1px); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 2px 4px rgba(201, 109, 18, 0.35), 0 14px 26px -12px rgba(201, 109, 18, 0.95); }
+    .close-x:hover svg { transform: rotate(90deg); }
+    .close-x:active { transform: translateY(0); }
+    .close-x:focus-visible { box-shadow: var(--ring), 0 10px 22px -12px rgba(201, 109, 18, 0.9); }
+    .wrap { padding-top: 20px; }
+    @media (max-width: 640px) {
+      .topbar { width: calc(100% - 28px); padding-top: 14px; }
+      .close-x { height: 40px; padding: 0 14px 0 12px; }
+      .wrap { padding-top: 16px; }
+    }
+
+    /* small screens: let every column shrink to the screen width (long links / tables were forcing cards wider than the phone) */
+    @media (max-width: 900px) {
+      .id { grid-template-columns: minmax(0, 1fr); }
+      .id > div { min-width: 0; }
+      .act table, .act tbody { display: block; width: 100%; }
+      .act tbody tr { grid-template-columns: minmax(0, 1fr) auto; }
+      .act td:nth-child(3) { overflow-wrap: anywhere; }
+    }
+    @media (max-width: 640px) {
+      .twin, .stats, .qa-grid { grid-template-columns: minmax(0, 1fr); }
+      .photo-wrap { max-width: none; }
+      .strip { flex-direction: column; }
+      .act-top, .act-foot { padding-left: 18px; padding-right: 18px; }
+      .act .sec-head { padding: 16px 18px; }
+      .qa { font-size: 14px; }
+    }
+  </style>
+    <link rel="stylesheet" href="Assets%20Folder/earthmai-polish.css" />
+    <script src="Assets%20Folder/earthmai-polish.js" defer></script>
+</head>
+<body data-page="profile">
+  <div class="topbar">
+    <a class="close-x" id="closeX" href="index.html" aria-label="Close profile and go back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      <span>CLOSE</span>
+    </a>
+  </div>
+
+  <main class="wrap" id="main">
+    <!-- ============ IDENTITY ============ -->
+    <section class="box id" aria-labelledby="pName">
+      <div class="photo-wrap">
+        <div class="photo">
+          <div class="photo-img" id="photoBox"><span class="initials" id="initials" aria-hidden="true"></span></div>
+          <div class="photo-bar">
+            <label for="photoInput">[ CHANGE ] PROFILE PICTURE</label>
+            <input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp" />
+            <span id="saveState">SAVED</span>
+          </div>
+        </div>
+        <div class="steward">
+          <div><small>EARTHMAI STEWARD ID</small><b id="stewardId"></b></div>
+          <em>VERIFIED</em>
+        </div>
+      </div>
+
+      <div>
+        <div class="id-head">
+          <div>
+            <h1 id="pName"></h1>
+            <div class="handle"><span id="pHandle"></span><span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" /><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" /></svg>Verified Steward</span></div>
+          </div>
+          <button type="button" class="edit-btn" id="editBtn">✏️ [ Edit Profile ]</button>
+        </div>
+        <div class="bio"><span class="tag">[ ABOUT ME ]</span><p id="pBio"></p></div>
+        <div class="twin">
+          <div><span class="tag">[ LINK ]</span><a class="val" id="pLink" target="_blank" rel="noopener noreferrer"></a></div>
+          <div><span class="tag">[ LOCATION ]</span><span class="val" id="pLoc"></span></div>
+        </div>
+        <div class="strip"><span>ROLE: <b>VOLUNTEER</b></span><span>EARTHZOE TIER: <a href="index.html#score" id="pTier"></a></span><span>LAST UPDATED: <b id="pUpdated"></b></span></div>
+      </div>
+    </section>
+
+    <!-- ============ IMPACT ============ -->
+    <section class="box impact" aria-labelledby="impactTitle">
+      <div class="sec-head"><h2 id="impactTitle">Your impact at a glance</h2><span class="pill">LIFETIME TOTALS</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-top" style="--c:#6a9632"><span class="tag">TOTAL DONATED</span><i></i></div><b id="sDonated"></b><span class="tag">CURRENCY: INR · 80G ELIGIBLE</span></div>
+        <div class="stat"><div class="stat-top" style="--c:#e5841f"><span class="tag">HOURS VOLUNTEERED</span><i></i></div><b id="sHours"></b><span class="tag">ON-SITE &amp; REMOTE LOGS</span></div>
+      </div>
+      <div class="badges">
+        <div><span class="tag">BADGES EARNED</span><b id="sBadgeCount"></b></div>
+        <div class="badge-row" id="badgeRow"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIVITY ============ -->
+    <section class="box act" aria-labelledby="actTitle">
+      <div class="act-top"><span>[ YOUR ACCOUNT ]</span><span>[ STATUS: <span id="acctStatus">ACTIVE</span> ]</span></div>
+      <div class="sec-head"><h2 id="actTitle">Recent activity &amp; history</h2><span class="tag">NEWEST FIRST</span></div>
+      <table>
+        <thead><tr><th scope="col">[DATE]</th><th scope="col">[ACTIVITY TYPE]</th><th scope="col">[DETAILS / CAMPAIGN]</th><th scope="col">[ACTION]</th></tr></thead>
+        <tbody id="actBody"></tbody>
+      </table>
+      <div class="act-foot"><span id="actRange"></span><span id="actCount"></span></div>
+    </section>
+
+    <!-- ============ QUICK ACTIONS ============ -->
+    <section class="box quick" aria-label="Quick actions">
+      <span class="tag">[ QUICK ACTIONS / ACCOUNT MANAGEMENT ]</span>
+      <div class="qa-grid">
+        <a class="qa" href="contact.html" style="--c:#0e3a4b"><i>?</i>[ Help &amp; Support ]<em aria-hidden="true">→</em></a>
+        <a class="qa" href="faq.html" style="--c:#0e3a4b"><i>📖</i>[ FAQ's ]<em aria-hidden="true">→</em></a>
+        <button type="button" class="qa" id="deactivateBtn" style="--c:#e5841f;--ibg:#fdecd6;--hover:#fff6ea"><i>⏸</i>[ Deactivate account ]<em aria-hidden="true">→</em></button>
+        <button type="button" class="qa" id="deleteBtn" style="--c:#d23b30;--tc:#d23b30;--ibg:#fde3e0;--hover:#fff1ef"><i>🗑</i>[ Delete account ]<em aria-hidden="true">→</em></button>
+      </div>
+      <div class="secure"><span>PROFILE EDITS ARE SAVED ONLY IN THIS BROWSER</span><span>// EARTHMAI FOUNDATION</span></div>
+    </section>
+  </main>
+
+  <!-- ============ EDIT PROFILE DIALOG ============ -->
+  <div class="dlg" id="editDlg" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
+    <form class="dlg-card" id="editForm" novalidate>
+      <button type="button" class="dlg-x" data-close aria-label="Close">×</button>
+      <h2 id="editTitle" tabindex="-1">Edit profile</h2>
+      <p>Changes are saved in this browser on this device.</p>
+      <label class="f"><span>FULL NAME</span><input name="name" autocomplete="name" maxlength="60" /><small></small></label>
+      <label class="f"><span>HANDLE</span><input name="handle" autocomplete="nickname" maxlength="30" placeholder="@yourname" /><small></small></label>
+      <label class="f"><span>ABOUT ME</span><textarea name="bio" maxlength="280"></textarea><span class="count" id="bioCount"></span><small></small></label>
+      <label class="f"><span>LINK</span><input name="link" type="url" autocomplete="url" placeholder="https://" /><small></small></label>
+      <label class="f"><span>LOCATION</span><input name="location" autocomplete="address-level2" maxlength="60" /><small></small></label>
+      <div class="dlg-btns"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn solid">Save changes</button></div>
+    </form>
+  </div>
+
+  <!-- ============ CONFIRM DIALOG (deactivate / delete) ============ -->
+  <div class="dlg" id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="confirmTitle" hidden>
+    <div class="dlg-card">
+      <button type="button" class="dlg-x" data-close aria-label="Close">×</button>
+      <h2 id="confirmTitle" tabindex="-1"></h2>
+      <div id="confirmBody"></div>
+      <div class="dlg-btns" id="confirmBtns"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const ORG_EMAIL = "earthmaifoundation@gmail.com";
+
+      /* ---------- toast ---------- */
+      let toastTimer;
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 3000);
+      }
+
+      /* ---------- X: go back to the page you came from (on this site), else home ---------- */
+      $("#closeX").addEventListener("click", (e) => {
+        const fromHere = document.referrer && new URL(document.referrer).origin === location.origin && !document.referrer.endsWith("profile.html");
+        if (fromHere && history.length > 1) { e.preventDefault(); history.back(); }
+      });
+
+      /* =========================================================
+         SAMPLE ACCOUNT — there is no login system yet, so the page
+         shows this sample member. Profile edits are saved in this
+         browser (localStorage). Replace with real data from your
+         server when accounts exist.
+         ========================================================= */
+      const DEFAULT_PROFILE = {
+        name: "Morgan T Stark",
+        handle: "@morgan_stark",
+        bio: "Weekend tree-planter and coastal clean-up regular. Passionate about native forests, cleaner shorelines, and helping more students discover environmental volunteering in Mumbai.",
+        link: "https://example.com/portfolio",
+        location: "Mumbai, India",
+        stewardId: "#8492-MH-2024",
+        photo: "",
+        updated: "",
+      };
+      const ACTIVITY = [
+        { date: "2026-10-05", type: "donation", amount: 500, campaign: "Disaster Relief Fund", receipt: "EMF-1005-IN" },
+        { date: "2026-09-18", type: "volunteer", hours: 3, campaign: "Local Tree Planting Event", link: "events.html" },
+        { date: "2026-08-12", type: "donation", amount: 750, campaign: "Education for All", receipt: "EMF-0812-IN" },
+      ];
+      const BADGES = [
+        { icon: "🏆", name: "Eco-Warrior", c: "#6a9632", bg: "#eef3df" },
+        { icon: "💛", name: "Active Donor", c: "#e5841f", bg: "#fdecd6" },
+        { icon: "🌱", name: "Forest Steward", c: "#0e3a4b", bg: "#fff" },
+      ];
+      // Earthzoe points per action — same order and values as `actions` in index.html
+      const EARTHZOE_PTS = [10, 10, 10, 15, 10, 10, 15, 10, 10];
+      const TIERS = [["Seedling", 0], ["Sprout", 26], ["Growing Grove", 51], ["Changemaker", 76]];
+
+      const KEY = "earthmai-profile";
+      const load = () => { try { return { ...DEFAULT_PROFILE, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch { return { ...DEFAULT_PROFILE }; } };
+      let profile = load();
+      function save() {
+        profile.updated = new Date().toISOString();
+        try { localStorage.setItem(KEY, JSON.stringify(profile)); return true; }
+        catch { toast("Couldn't save — this browser's storage is full or blocked."); return false; }
+      }
+
+      const fmtDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
+      const rupees = (n) => "₹" + n.toLocaleString("en-IN");
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const safeUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
+
+      /* ---------- render ---------- */
+      function renderProfile() {
+        $("#pName").textContent = profile.name;
+        document.title = `${profile.name} — Earthmai Foundation`;
+        $("#pHandle").textContent = profile.handle;
+        $("#pBio").textContent = profile.bio || "Tell people a little about yourself — tap Edit Profile.";
+        const url = safeUrl(profile.link);
+        const link = $("#pLink");
+        link.textContent = url || "Add a link";
+        if (url) link.href = url; else link.removeAttribute("href");
+        $("#pLoc").textContent = "📍 " + (profile.location || "Add your city");
+        $("#stewardId").textContent = profile.stewardId;
+        $("#pUpdated").textContent = profile.updated ? new Date(profile.updated).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "NOT EDITED YET";
+        $("#initials").textContent = profile.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+        const box = $("#photoBox");
+        $("img", box)?.remove();
+        if (profile.photo) {
+          const img = document.createElement("img");
+          img.src = profile.photo;
+          img.alt = `Profile picture of ${profile.name}`;
+          box.appendChild(img);
+        }
+      }
+
+      function renderTier() {
+        let done = {};
+        try { done = JSON.parse(localStorage.getItem("earthzoe-actions")) || {}; } catch { done = {}; }
+        const score = Math.min(100, Object.keys(done).reduce((s, i) => s + (EARTHZOE_PTS[i] || 0), 0));
+        const tier = TIERS.filter(([, min]) => score >= min).pop()[0];
+        $("#pTier").textContent = `${tier.toUpperCase()} · ${score}/100`;
+      }
+
+      function renderImpact() {
+        const donated = ACTIVITY.filter((a) => a.type === "donation").reduce((s, a) => s + a.amount, 0);
+        const hours = ACTIVITY.filter((a) => a.type === "volunteer").reduce((s, a) => s + a.hours, 0);
+        $("#sDonated").textContent = rupees(donated);
+        $("#sHours").textContent = `${hours} Hour${hours === 1 ? "" : "s"}`;
+        $("#sBadgeCount").textContent = `${BADGES.length} Total`;
+        $("#badgeRow").innerHTML = BADGES.map((b) => `<span class="bdg" style="--c:${b.c};--bg:${b.bg}"><span aria-hidden="true">${b.icon}</span>[ ${esc(b.name)} ]</span>`).join("");
+      }
+
+      function renderActivity() {
+        const rows = ACTIVITY.slice().sort((a, b) => b.date.localeCompare(a.date));
+        $("#actBody").innerHTML = rows.map((a, i) => `
+          <tr>
+            <td>${fmtDate(a.date)}</td>
+            <td><span class="type ${a.type === "donation" ? "don" : "vol"}">${a.type === "donation" ? "Financial Donation" : "Volunteer Shift"}</span></td>
+            <td>${a.type === "donation" ? `${rupees(a.amount)} to ${esc(a.campaign)}` : `${a.hours} hrs - ${esc(a.campaign)}`}</td>
+            <td>${a.type === "donation"
+              ? `<button type="button" class="row-btn" data-receipt="${i}">[Download PDF 📄]</button>`
+              : `<a class="row-btn" href="${esc(a.link || "events.html")}">[View Details →]</a>`}</td>
+          </tr>`).join("");
+        $("#actBody").dataset.rows = JSON.stringify(rows);
+        const d = rows.map((r) => r.date).sort();
+        $("#actRange").textContent = d.length ? `DATE RANGE: ${d[0].replace(/-/g, ".")} – ${d[d.length - 1].replace(/-/g, ".")}` : "NO ACTIVITY YET";
+        $("#actCount").textContent = `RECORDS DISPLAYED: ${String(rows.length).padStart(2, "0")} OF ${String(ACTIVITY.length).padStart(2, "0")}`;
+      }
+
+      /* ---------- receipt (opens the print dialog — choose "Save as PDF") ---------- */
+      $("#actBody").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-receipt]");
+        if (!b) return;
+        const a = JSON.parse($("#actBody").dataset.rows)[+b.dataset.receipt];
+        const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Receipt ${esc(a.receipt)}<\/title><style>
+          body{font-family:Arial,sans-serif;color:#0e3a4b;margin:40px}h1{margin:0;font-size:22px}p.s{color:#5d7f86;font-size:12px;margin:4px 0 20px}
+          h2{font-size:15px;letter-spacing:.08em;border-top:2px solid #0e3a4b;border-bottom:2px solid #0e3a4b;padding:8px 0}
+          table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;width:35%;color:#5d7f86;font-weight:600}th,td{padding:8px 6px;border-bottom:1px solid #e4d8bd}
+          .w{position:fixed;top:40%;left:0;right:0;text-align:center;transform:rotate(-20deg);font-size:44px;font-weight:700;color:rgba(210,59,48,.18)}
+        <\/style><\/head><body><div class="w">SAMPLE ACCOUNT<br>NOT A VALID RECEIPT<\/div>
+          <h1>Earthmai Foundation<\/h1><p class="s">C/506, Patidar Complex, Vikhroli-East, Mumbai-400083 · ${ORG_EMAIL}<\/p>
+          <h2>DONATION RECEIPT<\/h2><table>
+          <tr><th>Receipt / Txn ID<\/th><td>${esc(a.receipt)}<\/td><\/tr><tr><th>Date<\/th><td>${fmtDate(a.date)}<\/td><\/tr>
+          <tr><th>Donor<\/th><td>${esc(profile.name)}<\/td><\/tr><tr><th>Campaign<\/th><td>${esc(a.campaign)}<\/td><\/tr>
+          <tr><th>Amount<\/th><td>${rupees(a.amount)}<\/td><\/tr><\/table><\/body><\/html>`;
+        const frame = document.createElement("iframe");
+        frame.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+        frame.srcdoc = html;
+        frame.onload = () => { frame.contentWindow.focus(); frame.contentWindow.print(); setTimeout(() => frame.remove(), 60000); };
+        document.body.appendChild(frame);
+      });
+
+      /* ---------- profile picture (resized to 400px and stored locally) ---------- */
+      $("#photoInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        e.target.value = "";
+        if (!file) return;
+        if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast("Please choose a PNG, JPG or WEBP image.");
+        if (file.size > 8 * 1024 * 1024) return toast("That image is over 8 MB — please choose a smaller one.");
+        const img = new Image();
+        img.onload = () => {
+          const size = 400, c = document.createElement("canvas");
+          c.width = c.height = size;
+          const s = Math.min(img.width, img.height);
+          c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+          URL.revokeObjectURL(img.src);
+          const before = profile.photo;
+          profile.photo = c.toDataURL("image/jpeg", 0.85);
+          if (save()) { renderProfile(); toast("Profile picture updated."); } else profile.photo = before;
+        };
+        img.onerror = () => toast("That file couldn't be read as an image.");
+        img.src = URL.createObjectURL(file);
+      });
+
+      /* ---------- dialogs ---------- */
+      let lastFocus = null;
+      function openDlg(d) { lastFocus = document.activeElement; d.hidden = false; document.body.style.overflow = "hidden"; ($("h2", d)).focus(); }
+      function closeDlg(d) { d.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+      $$(".dlg").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) closeDlg(d); }));
+      document.addEventListener("keydown", (e) => {
+        const open = $$(".dlg").find((d) => !d.hidden);
+        if (!open) return;
+        if (e.key === "Escape") closeDlg(open);
+        if (e.key === "Tab") {
+          const f = $$("button, input, textarea, a[href]", open).filter((x) => !x.disabled && x.offsetParent !== null);
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+
+      /* ---------- edit profile ---------- */
+      const form = $("#editForm");
+      const F = (n) => form.elements.namedItem(n);
+      const rules = {
+        name: (v) => (v.trim().length < 2 ? "Please enter your name." : ""),
+        handle: (v) => (!v.trim() ? "Please choose a handle." : /^@?[A-Za-z0-9_.]{3,29}$/.test(v.trim()) ? "" : "3–29 letters, numbers, dots or underscores."),
+        bio: () => "",
+        link: (v) => (!v.trim() || safeUrl(v.trim()) ? "" : "Enter a full web address starting with https://"),
+        location: () => "",
+      };
+      const showErr = (n, m) => { const f = F(n).closest(".f"); $("small", f).textContent = m; f.classList.toggle("bad", Boolean(m)); };
+      const check = (n) => { const m = rules[n](F(n).value); showErr(n, m); return !m; };
+      Object.keys(rules).forEach((n) => {
+        F(n).addEventListener("blur", () => check(n));
+        F(n).addEventListener("input", () => { if (F(n).closest(".bad")) check(n); });
+      });
+      F("bio").addEventListener("input", () => { $("#bioCount").textContent = `${F("bio").value.length} / 280`; });
+      $("#editBtn").addEventListener("click", () => {
+        ["name", "handle", "bio", "link", "location"].forEach((n) => { F(n).value = profile[n] || ""; showErr(n, ""); });
+        $("#bioCount").textContent = `${F("bio").value.length} / 280`;
+        openDlg($("#editDlg"));
+      });
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bad = Object.keys(rules).filter((n) => !check(n));
+        if (bad.length) return F(bad[0]).focus();
+        const h = F("handle").value.trim();
+        Object.assign(profile, {
+          name: F("name").value.trim(),
+          handle: h.startsWith("@") ? h : "@" + h,
+          bio: F("bio").value.trim(),
+          link: F("link").value.trim(),
+          location: F("location").value.trim(),
+        });
+        if (save()) {
+          renderProfile();
+          closeDlg($("#editDlg"));
+          const s = $("#saveState");
+          s.textContent = "SAVED JUST NOW";
+          setTimeout(() => (s.textContent = "SAVED"), 3000);
+          toast("Profile saved.");
+        }
+      });
+
+      /* ---------- deactivate / delete ---------- */
+      const mailto = (subject, body) => `mailto:${ORG_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      $("#deactivateBtn").addEventListener("click", () => {
+        $("#confirmTitle").textContent = "Deactivate your account?";
+        $("#confirmBody").innerHTML = "<p>Your profile will be hidden and you'll stop receiving volunteer and drive updates. Your donation and 80G records are kept, and you can come back any time.</p><p>Accounts are managed by our team, so this opens an email with your request already written.</p>";
+        $("#confirmBtns").innerHTML = `<button type="button" class="btn" data-close>Keep my account</button><a class="btn warn" id="deactGo" href="${mailto("Account deactivation request " + profile.stewardId, `Hello Earthmai team,\n\nPlease deactivate my account.\n\nName: ${profile.name}\nSteward ID: ${profile.stewardId}\n\nThank you.`)}">Email deactivation request</a>`;
+        $("#deactGo").addEventListener("click", () => { $("#acctStatus").textContent = "DEACTIVATION REQUESTED"; closeDlg($("#confirmDlg")); });
+        openDlg($("#confirmDlg"));
+      });
+      $("#deleteBtn").addEventListener("click", () => {
+        $("#confirmTitle").textContent = "Delete your account?";
+        $("#confirmBody").innerHTML = `<p>This <b>permanently removes</b> your profile details, photo and Earthzoe ticks saved in this browser. It can't be undone.</p>
+          <p>Records held by Earthmai (donation receipts, volunteer logs) are deleted on request — we'll open an email for that too. Donation records needed for tax law may be retained as required.</p>
+          <label class="f"><span>TYPE DELETE TO CONFIRM</span><input id="delConfirm" autocomplete="off" /></label>`;
+        $("#confirmBtns").innerHTML = '<button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn danger" id="delGo" disabled>Delete my account</button>';
+        $("#delConfirm").addEventListener("input", (e) => { $("#delGo").disabled = e.target.value.trim().toUpperCase() !== "DELETE"; });
+        $("#delGo").addEventListener("click", () => {
+          const req = mailto("Account deletion request " + profile.stewardId, `Hello Earthmai team,\n\nPlease delete my account and personal records.\n\nName: ${profile.name}\nSteward ID: ${profile.stewardId}\n\nThank you.`);
+          try { localStorage.removeItem(KEY); localStorage.removeItem("earthzoe-actions"); } catch { /* storage unavailable */ }
+          profile = load();
+          closeDlg($("#confirmDlg"));
+          renderAll();
+          toast("Saved profile data removed from this browser.");
+          location.href = req;
+        });
+        openDlg($("#confirmDlg"));
+      });
+
+      function renderAll() { renderProfile(); renderTier(); renderImpact(); renderActivity(); }
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
