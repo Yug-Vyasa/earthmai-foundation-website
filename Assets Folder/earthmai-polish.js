@@ -92,11 +92,12 @@
     if (details && !details.open) details.open = true;
     const step = target.closest(".grow-step");
     if (step) {
-      // the "how a tree takes root" story: scroll to the matching third of the section
+      // the "how a tree takes root" story: steps sit at the start, middle and end of the pinned travel
       const sec = step.closest(".grow"), sticky = sec.querySelector(".grow-sticky");
-      const i = [...sec.querySelectorAll(".grow-step")].indexOf(step);
+      const all = [...sec.querySelectorAll(".grow-step")], i = all.indexOf(step);
       const travel = sec.offsetHeight - sticky.offsetHeight;
-      window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY + travel * (i + 0.5) / 3, behavior: reduceMotion ? "auto" : "smooth" });
+      const start = sec.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(sticky).top) || 0);
+      window.scrollTo({ top: start + travel * i / Math.max(1, all.length - 1), behavior: reduceMotion ? "auto" : "smooth" });
     } else {
       target.scrollIntoView({ block: "center", behavior: reduceMotion ? "auto" : "smooth" });
     }

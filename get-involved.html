@@ -177,7 +177,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #d3c7ab;
         border-radius: 6px;
         padding: 0 14px;
         height: 40px;
@@ -279,7 +279,7 @@
       }
       .menu-card {
         background: var(--cream);
-        border: 2px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 12px;
         padding: 36px 40px 40px;
         box-shadow: 0 24px 50px -24px rgba(19, 58, 68, 0.45);
@@ -604,11 +604,13 @@
         max-height: 90vh;
         overflow: auto;
         background: var(--paper);
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 14px;
         padding: 32px 28px;
         text-align: center;
-        box-shadow: 10px 10px 0 var(--teal-ink);
+        box-shadow:
+          0 30px 70px -28px rgba(14, 58, 75, 0.5),
+          0 2px 6px rgba(14, 58, 75, 0.08);
         animation: pop 0.45s var(--ease);
       }
       .modal-close {
@@ -876,7 +878,7 @@
       .causes {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        border: 2px solid var(--teal);
+        border: 1px solid #e4d8bd;
         border-radius: 6px;
         overflow: hidden;
         background: var(--paper);
@@ -884,7 +886,7 @@
       .cause {
         display: flex;
         flex-direction: column;
-        border-right: 2px solid var(--teal);
+        border-right: 1px solid #e4d8bd;
         transition: background 0.3s;
       }
       .cause:last-child {
@@ -899,11 +901,11 @@
         text-align: center;
         font-size: 16.5px;
         font-weight: 800;
-        border-bottom: 2px solid var(--teal);
+        border-bottom: 1px solid #e4d8bd;
       }
       .cause .ph {
         aspect-ratio: 4 / 3;
-        border-bottom: 2px solid var(--teal);
+        border-bottom: 1px solid #e4d8bd;
       }
       .cause:hover .ph img {
         transform: scale(1.06);
@@ -965,7 +967,7 @@
         position: relative;
         max-width: 960px;
         margin: 0 auto;
-        border: 2px solid var(--teal);
+        border: 1px solid #e4d8bd;
         border-radius: 6px;
         padding: 40px 24px 34px;
         text-align: center;
@@ -1051,22 +1053,22 @@
         align-items: center;
         gap: 8px;
         padding: 5px 12px;
-        border: 1.5px solid var(--teal);
+        border: 1px solid #d9cfb8;
         font-family: var(--mono);
         font-size: 12px;
         font-weight: 600;
-        box-shadow: 3px 3px 0 var(--teal);
+        box-shadow: var(--fx-sh-1);
         background: #fff;
       }
       .badge.g {
         background: #e5eed5;
         border-color: var(--green);
-        box-shadow: 3px 3px 0 var(--green);
+        box-shadow: var(--fx-sh-1);
       }
       .badge.o {
         background: #fde9d0;
         border-color: var(--orange);
-        box-shadow: 3px 3px 0 var(--orange);
+        box-shadow: var(--fx-sh-1);
       }
 
       .csr-grid {
@@ -1082,16 +1084,16 @@
       }
       .prog {
         background: #fff;
-        border: 2px solid var(--teal);
+        border: 1px solid #e4d8bd;
         padding: 22px 22px 20px;
-        box-shadow: 6px 6px 0 var(--teal);
+        box-shadow: var(--fx-sh-2);
         transition:
           transform 0.3s var(--ease),
           box-shadow 0.3s var(--ease);
       }
       .prog:hover {
-        transform: translate(-3px, -3px);
-        box-shadow: 9px 9px 0 var(--teal);
+        transform: translateY(-3px);
+        box-shadow: var(--fx-sh-3);
       }
       .prog-head {
         display: flex;
@@ -1103,7 +1105,7 @@
         place-items: center;
         min-width: 36px;
         height: 26px;
-        border: 1.5px solid var(--teal);
+        border: 1px solid #d9cfb8;
         font-family: var(--mono);
         font-size: 13px;
         font-weight: 600;
@@ -1163,9 +1165,9 @@
         top: 100px;
         margin-top: 90px;
         background: #fff;
-        border: 2px solid var(--teal);
+        border: 1px solid #e4d8bd;
         padding: 20px;
-        box-shadow: 8px 8px 0 var(--teal);
+        box-shadow: var(--fx-sh-2);
       }
       .field-photo {
         aspect-ratio: 4 / 3.5;
@@ -1176,7 +1178,7 @@
         left: 16px;
         z-index: 2;
         background: #fff;
-        border: 1.5px solid var(--teal);
+        border: 1px solid #d9cfb8;
         padding: 4px 10px;
         font-family: var(--mono);
         font-size: 12px;
@@ -1220,7 +1222,7 @@
         margin-top: 14px;
       }
       .fs {
-        border: 1.5px solid var(--teal);
+        border: 1px solid #e4d8bd;
         padding: 10px 6px;
         text-align: center;
       }
@@ -1414,7 +1416,7 @@
           border-right: 0;
         }
         .cause:nth-child(-n + 2) {
-          border-bottom: 2px solid var(--teal);
+          border-bottom: 1px solid #e4d8bd;
         }
       }
       @media (max-width: 860px) {
@@ -1484,7 +1486,7 @@
         }
         .cause {
           border-right: 0;
-          border-bottom: 2px solid var(--teal);
+          border-bottom: 1px solid #e4d8bd;
         }
         .cause:last-child {
           border-bottom: 0;
@@ -1983,11 +1985,22 @@
     <script src="Assets%20Folder/earthmai-polish.js" defer></script>
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="Assets%20Folder/razorpay-demo.js" defer></script>
-</head>
+  </head>
   <body data-page="get-involved">
     <!-- ============ HEADER ============ -->
     <header class="site-header" id="top">
       <div class="container header-inner">
+        <a
+          href="index.html"
+          class="logo-badge"
+          aria-label="Earthmai Foundation home"
+        >
+          <img
+            src="Assets%20Folder/logo.png"
+            alt=""
+            onerror="this.remove()"
+          /><span class="logo-fallback" aria-hidden="true">🌍</span>
+        </a>
         <div class="menu-toggle">
           <button
             class="icon-btn menu-btn"
@@ -2070,17 +2083,6 @@
               />
             </svg>
           </a>
-          <a
-            href="index.html"
-            class="logo-badge"
-            aria-label="Earthmai Foundation home"
-          >
-            <img
-              src="Assets%20Folder/logo.png"
-              alt=""
-              onerror="this.remove()"
-            /><span class="logo-fallback" aria-hidden="true">🌍</span>
-          </a>
         </div>
       </div>
     </header>
@@ -2100,7 +2102,6 @@
           </p>
           <div class="menu-cols">
             <div class="menu-col">
-              <h6 class="mono small">NAVIGATION / 01</h6>
               <ul>
                 <li>
                   <a href="index.html" class="menu-link"
@@ -2186,7 +2187,6 @@
               </ul>
             </div>
             <div class="menu-col">
-              <h6 class="mono small">NAVIGATION / 02</h6>
               <ul>
                 <li>
                   <a href="events.html" class="menu-link"
@@ -2294,7 +2294,6 @@
               </ul>
             </div>
             <div class="menu-col special">
-              <h6 class="mono small">SPECIAL FEATURE / 03</h6>
               <ul>
                 <li>
                   <a href="showcase.html" class="menu-link"
@@ -2370,9 +2369,7 @@
                   >
                 </li>
                 <li>
-                  <a
-                    href="campaigns.html"
-                    class="menu-link"
+                  <a href="campaigns.html" class="menu-link"
                     ><span class="m-ico"
                       ><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -2752,7 +2749,7 @@
             you within 2 business days.
           </p>
           <button class="btn btn-orange btn-donate-big" data-open-donate>
-            [ DONATE NOW AND GET 80G RECEIPT ]
+            DONATE NOW AND GET 80G RECEIPT
           </button>
           <div class="secure">
             <span
@@ -2811,7 +2808,8 @@
           <h5 class="mono">EXPLORE</h5>
           <ul>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="what-we-do.html">What We Do</a></li><li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="what-we-do.html">What We Do</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
             <li><a href="events.html">Events</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
@@ -3742,36 +3740,86 @@
         /* ---------- payment via Razorpay ---------- */
         async function startPayment(d) {
           if (DEMO_MODE) {
-            return window.openRazorpayDemo(d.amount, d.name, d.email || d.phone);
+            return window.openRazorpayDemo(
+              d.amount,
+              d.name,
+              d.email || d.phone,
+            );
           }
           const orderRes = await fetch("/api/create-order", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: d.amount, name: d.name, email: d.email, phone: d.phone, pan: d.pan }),
+            body: JSON.stringify({
+              amount: d.amount,
+              name: d.name,
+              email: d.email,
+              phone: d.phone,
+              pan: d.pan,
+            }),
           });
-          if (!orderRes.ok) { const err = await orderRes.json().catch(() => ({})); throw new Error(err.error || "Could not create order."); }
+          if (!orderRes.ok) {
+            const err = await orderRes.json().catch(() => ({}));
+            throw new Error(err.error || "Could not create order.");
+          }
           const order = await orderRes.json();
           return new Promise((resolve, reject) => {
             const options = {
-              key: order.key_id, amount: order.amount, currency: order.currency, order_id: order.id,
-              name: "Earthmai Foundation", description: "Donation to Earthmai Foundation", image: "Assets%20Folder/logo.png",
+              key: order.key_id,
+              amount: order.amount,
+              currency: order.currency,
+              order_id: order.id,
+              name: "Earthmai Foundation",
+              description: "Donation to Earthmai Foundation",
+              image: "Assets%20Folder/logo.png",
               prefill: { name: d.name, email: d.email, contact: d.phone },
-              notes: { pan: d.pan || "" }, theme: { color: "#e5841f" }, method: { upi: true, card: true, netbanking: true, wallet: true, paylater: false, emi: false },
+              notes: { pan: d.pan || "" },
+              theme: { color: "#e5841f" },
+              method: {
+                upi: true,
+                card: true,
+                netbanking: true,
+                wallet: true,
+                paylater: false,
+                emi: false,
+              },
               handler: async function (response) {
                 try {
                   const verifyRes = await fetch("/api/verify-payment", {
-                    method: "POST", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature }),
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }),
                   });
                   const result = await verifyRes.json();
-                  if (result.success) resolve({ id: result.payment_id, demo: false });
-                  else reject(new Error(result.error || "Payment verification failed."));
-                } catch (err) { reject(new Error("Payment verification failed. Please contact us.")); }
+                  if (result.success)
+                    resolve({ id: result.payment_id, demo: false });
+                  else
+                    reject(
+                      new Error(result.error || "Payment verification failed."),
+                    );
+                } catch (err) {
+                  reject(
+                    new Error(
+                      "Payment verification failed. Please contact us.",
+                    ),
+                  );
+                }
               },
-              modal: { ondismiss: function () { reject(new Error("Payment was cancelled.")); } },
+              modal: {
+                ondismiss: function () {
+                  reject(new Error("Payment was cancelled."));
+                },
+              },
             };
             const rzp = new Razorpay(options);
-            rzp.on("payment.failed", function (response) { reject(new Error(response.error.description || "Payment failed.")); });
+            rzp.on("payment.failed", function (response) {
+              reject(
+                new Error(response.error.description || "Payment failed."),
+              );
+            });
             rzp.open();
           });
         }

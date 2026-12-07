@@ -229,7 +229,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #d3c7ab;
         border-radius: 6px;
         padding: 0 14px;
         height: 40px;
@@ -333,7 +333,7 @@
       }
       .menu-card {
         background: var(--cream);
-        border: 2px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 12px;
         padding: 36px 40px 40px;
         box-shadow: 0 24px 50px -24px rgba(19, 58, 68, 0.45);
@@ -731,7 +731,7 @@
 
       /* mosaic card */
       .mosaic-card {
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 12px;
         padding: 14px;
         background: var(--paper);
@@ -776,19 +776,19 @@
       }
       .press-card {
         margin: 0;
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 12px;
         padding: 14px;
         background: var(--paper);
-        box-shadow: 8px 8px 0 var(--teal-ink);
+        box-shadow: var(--fx-sh-2);
         transform: rotate(0.6deg);
         transition:
           transform 0.4s var(--ease),
           box-shadow 0.4s var(--ease);
       }
       .press-card:hover {
-        transform: rotate(0) translate(-3px, -3px);
-        box-shadow: 11px 11px 0 var(--teal-ink);
+        transform: rotate(0) translateY(-3px);
+        box-shadow: var(--fx-sh-3);
       }
       .press-img {
         aspect-ratio: 16 / 9;
@@ -976,8 +976,8 @@
         margin-top: 40px;
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        border-top: 2px solid var(--teal);
-        border-bottom: 2px solid var(--teal);
+        border-top: 1px solid #e4d8bd;
+        border-bottom: 1px solid #e4d8bd;
       }
       .stat {
         padding: 32px 32px 30px;
@@ -1269,11 +1269,13 @@
         max-height: 90vh;
         overflow: auto;
         background: var(--paper);
-        border: 1.5px solid var(--teal-ink);
+        border: 1px solid #e4d8bd;
         border-radius: 14px;
         padding: 32px 28px;
         text-align: center;
-        box-shadow: 10px 10px 0 var(--teal-ink);
+        box-shadow:
+          0 30px 70px -28px rgba(14, 58, 75, 0.5),
+          0 2px 6px rgba(14, 58, 75, 0.08);
         animation: pop 0.45s var(--ease);
       }
       .modal-close {
@@ -2351,16 +2353,22 @@
          scrolling and swaps image + text at each third.
          ========================================================= */
       .grow {
+        /* cream strip left visible under the pinned panel — a cue that the
+           page carries on after the story (on the last step it shows the
+           top of the next section) */
+        --grow-gap: 48px;
+        --grow-head: 72px;
         position: relative;
         height: 300vh;
-        background: var(--teal-dark);
+        background: var(--cream);
       }
       .grow-sticky {
         position: sticky;
-        top: 72px;
-        height: calc(100vh - 72px);
+        top: var(--grow-head);
+        height: calc(100vh - var(--grow-head) - var(--grow-gap));
         overflow: hidden;
         isolation: isolate;
+        background: var(--teal-dark);
       }
 
       /* full-screen frames, cross-fading with a gentle settle.
@@ -2368,7 +2376,9 @@
          generated edges — the person and sapling (centred at ~61%) stay whole. */
       .grow-media {
         position: absolute;
-        inset: 0;
+        /* keep the photos at their full-screen size and framing; the gap
+           only hides a thin band at the bottom, nothing is rescaled */
+        inset: 0 0 calc(-1 * var(--grow-gap)) 0;
         z-index: -2;
         overflow: hidden;
       }
@@ -2517,6 +2527,7 @@
         background: var(--orange);
         transform: scaleX(var(--p, 0));
         transform-origin: left;
+        transition: transform 0.7s var(--ease);
       }
       .grow-hint {
         display: block;
@@ -2568,9 +2579,9 @@
         }
       }
       @media (max-width: 600px) {
-        .grow-sticky {
-          top: 64px;
-          height: calc(100vh - 64px);
+        .grow {
+          --grow-gap: 32px;
+          --grow-head: 64px;
         }
         .grow-cap {
           right: 16px;
@@ -2958,11 +2969,15 @@
     <script src="Assets%20Folder/earthmai-polish.js" defer></script>
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="Assets%20Folder/razorpay-demo.js" defer></script>
-</head>
+  </head>
   <body data-page="index">
     <!-- ============ HEADER ============ -->
     <header class="site-header" id="top">
       <div class="container header-inner">
+        <a href="#top" class="logo-badge" aria-label="Earthmai Foundation home">
+          <img src="Assets%20Folder/logo.png" alt="" onerror="this.remove()" />
+          <span class="logo-fallback" aria-hidden="true">🌍</span>
+        </a>
         <div class="menu-toggle">
           <button
             class="icon-btn menu-btn"
@@ -3047,18 +3062,6 @@
               />
             </svg>
           </a>
-          <a
-            href="#top"
-            class="logo-badge"
-            aria-label="Earthmai Foundation home"
-          >
-            <img
-              src="Assets%20Folder/logo.png"
-              alt=""
-              onerror="this.remove()"
-            />
-            <span class="logo-fallback" aria-hidden="true">🌍</span>
-          </a>
         </div>
       </div>
     </header>
@@ -3079,7 +3082,6 @@
 
           <div class="menu-cols">
             <div class="menu-col">
-              <h6 class="mono small">NAVIGATION / 01</h6>
               <ul>
                 <li>
                   <a href="#top" class="menu-link"
@@ -3163,7 +3165,6 @@
             </div>
 
             <div class="menu-col">
-              <h6 class="mono small">NAVIGATION / 02</h6>
               <ul>
                 <li>
                   <a href="events.html" class="menu-link"
@@ -3272,7 +3273,6 @@
             </div>
 
             <div class="menu-col special">
-              <h6 class="mono small">SPECIAL FEATURE / 03</h6>
               <ul>
                 <li>
                   <a href="showcase.html" class="menu-link"
@@ -3348,9 +3348,7 @@
                   >
                 </li>
                 <li>
-                  <a
-                    href="campaigns.html"
-                    class="menu-link"
+                  <a href="campaigns.html" class="menu-link"
                     ><span class="m-ico"
                       ><svg viewBox="0 0 24 24" aria-hidden="true">
                         <path
@@ -3405,7 +3403,7 @@
               />
               <img
                 src="Assets%20Folder/grow-1-dig.jpg"
-                alt="A person digging a pit in muddy ground with a spade"
+                alt="A man in a checked gamchha digging a pit in wet red soil in a green monsoon field"
               />
             </picture>
             <picture class="grow-img">
@@ -3415,7 +3413,7 @@
               />
               <img
                 src="Assets%20Folder/grow-2-plant.jpg"
-                alt="The same person setting a young sapling into the pit"
+                alt="The same man crouching to press soil around a young neem sapling in the pit"
                 loading="lazy"
               />
             </picture>
@@ -3426,7 +3424,7 @@
               />
               <img
                 src="Assets%20Folder/grow-3-water.jpg"
-                alt="The same person pouring water over the newly planted sapling"
+                alt="The same man pouring water from a steel bucket over the newly planted sapling"
                 loading="lazy"
               />
             </picture>
@@ -3489,26 +3487,34 @@
             "Step 02 · Plant",
             "Step 03 · Water",
           ];
-          let current = 0,
+          const LAST = steps.length - 1;
+          const reduceMotion = matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          let current = -1,
             ticking = false;
+
+          // scroll positions (page Y) where the panel pins, and where each step sits
+          const geo = () => {
+            const stickTop = parseFloat(getComputedStyle(sticky).top) || 0;
+            const start = sec.getBoundingClientRect().top + scrollY - stickTop;
+            const travel = Math.max(1, sec.offsetHeight - sticky.offsetHeight);
+            return { start, travel, end: start + travel };
+          };
+          const stepAt = (y, g) =>
+            Math.round(
+              Math.min(1, Math.max(0, (y - g.start) / g.travel)) * LAST,
+            );
 
           const render = () => {
             ticking = false;
-            const travel = sec.offsetHeight - sticky.offsetHeight;
-            const p = Math.min(
-              1,
-              Math.max(0, -sec.getBoundingClientRect().top / (travel || 1)),
-            );
-            bars.forEach((b, i) =>
-              b.style.setProperty(
-                "--p",
-                Math.min(1, Math.max(0, p * 3 - i)).toFixed(3),
-              ),
-            );
-            hint.classList.toggle("is-done", p > 0.9);
-            const step = Math.min(2, Math.floor(p * 3));
+            const step = stepAt(scrollY, geo());
             if (step === current) return;
             current = step;
+            bars.forEach((b, i) =>
+              b.style.setProperty("--p", i <= step ? 1 : 0),
+            );
+            hint.classList.toggle("is-done", step === LAST);
             steps.forEach((s, i) => {
               s.classList.toggle("is-active", i === step);
               s.classList.toggle("is-past", i < step);
@@ -3530,6 +3536,133 @@
           );
           addEventListener("resize", render, { passive: true });
           render();
+
+          /* One gesture = one slide. While the panel is pinned, a wheel notch,
+             trackpad swipe, touch swipe or arrow key moves exactly one step;
+             past the last (or before the first) step the page scrolls on as normal. */
+          let lockUntil = 0,
+            lastWheel = 0;
+          const goTo = (i, g) => {
+            lockUntil = performance.now() + 750;
+            scrollTo({
+              top: g.start + (g.travel * i) / LAST,
+              behavior: reduceMotion ? "auto" : "smooth",
+            });
+          };
+          // returns true when the gesture belongs to the story (dry = only check, don't move)
+          const advance = (dir, dry) => {
+            const g = geo(),
+              y = scrollY,
+              near = innerHeight * 0.5;
+            let target;
+            // snap onto the story when scrolling into it from just above / below
+            if (dir > 0 && y < g.start - 2) {
+              if (g.start - y >= near) return false;
+              target = 0;
+            } else if (dir < 0 && y > g.end + 2) {
+              if (y - g.end >= near) return false;
+              target = LAST;
+            } else {
+              target = stepAt(y, g) + dir;
+              if (target < 0 || target > LAST) return false; // let the page move on
+            }
+            if (!dry) goTo(target, g);
+            return true;
+          };
+          // leave gestures alone inside / while an overlay is open (menu, search, popups)
+          const blocked = (e) =>
+            (e.target instanceof Element &&
+              e.target.closest(
+                '[aria-modal="true"], .menu-panel, .fx-search-panel',
+              )) ||
+            document.querySelector('[aria-modal="true"]:not([hidden])') ||
+            document.getElementById("drawer")?.getAttribute("aria-hidden") ===
+              "false";
+          const inZone = () => {
+            const g = geo();
+            return (
+              scrollY > g.start - innerHeight * 0.5 &&
+              scrollY < g.end + innerHeight * 0.5
+            );
+          };
+
+          addEventListener(
+            "wheel",
+            (e) => {
+              if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+              if (blocked(e)) return;
+              const now = performance.now(),
+                gap = now - lastWheel;
+              lastWheel = now;
+              // swallow the rest of a swipe / trackpad inertia after a step
+              if (now < lockUntil || (lockUntil && gap < 150)) {
+                if (inZone()) e.preventDefault();
+                return;
+              }
+              lockUntil = 0;
+              if (advance(Math.sign(e.deltaY))) e.preventDefault();
+            },
+            { passive: false },
+          );
+
+          let touchY = null,
+            touchUsed = false;
+          addEventListener(
+            "touchstart",
+            (e) => {
+              touchY = blocked(e) ? null : e.touches[0].clientY;
+              touchUsed = false;
+            },
+            { passive: true },
+          );
+          addEventListener(
+            "touchmove",
+            (e) => {
+              if (touchY === null) return;
+              const dy = touchY - e.touches[0].clientY,
+                dir = Math.sign(dy);
+              if (touchUsed) return e.preventDefault();
+              if (performance.now() < lockUntil) {
+                if (inZone()) e.preventDefault();
+                return;
+              }
+              if (!dir) return;
+              // claim the gesture from its first pixel, or the browser starts scrolling natively
+              if (!advance(dir, true)) {
+                touchY = null; // leaving the story: native scrolling
+                return;
+              }
+              e.preventDefault();
+              if (Math.abs(dy) >= 12) {
+                touchUsed = true;
+                advance(dir);
+              }
+            },
+            { passive: false },
+          );
+          addEventListener("touchend", () => (touchY = null), {
+            passive: true,
+          });
+
+          addEventListener("keydown", (e) => {
+            if (e.altKey || e.ctrlKey || e.metaKey) return;
+            if (
+              blocked(e) ||
+              e.target.closest(
+                "input, textarea, select, button, a, [contenteditable]",
+              )
+            )
+              return;
+            const dir = {
+              ArrowDown: 1,
+              PageDown: 1,
+              " ": e.shiftKey ? -1 : 1,
+              ArrowUp: -1,
+              PageUp: -1,
+            }[e.key];
+            if (!dir || performance.now() < lockUntil) return;
+            if (advance(dir)) e.preventDefault();
+          });
         })();
       </script>
 
@@ -3882,10 +4015,10 @@
                 onerror="this.remove()"
               />
               <span class="ph-label">ROAD SAFETY DRIVE</span>
-              <figcaption class="press-cap mono">
+              <!-- <figcaption class="press-cap mono">
                 [PHOTO: ROAD SAFETY AWARENESS CAMPAIGN — VOLUNTEERS WITH
                 POSTERS]
-              </figcaption>
+              </figcaption> -->
             </div>
             <div class="press-foot">
               <blockquote>
@@ -4135,7 +4268,7 @@
             <h2 class="h2">What's your Earthzoe score?</h2>
             <p class="muted">
               Tick every good deed you've already done. We'll turn it into your
-              personal social-responsibility score — and a small thank-you.
+              personal social responsibility score and a small thankyou.
             </p>
             <p class="mono small muted">
               UPLOAD A PHOTO OR CERTIFICATE AS PROOF FOR EACH CAUSE
@@ -4149,7 +4282,7 @@
               >0 / 100 EARTHZOES · 0 OF 9 ACTIONS</span
             >
             <button class="btn btn-orange mono" id="scoreBtn">
-              [ Know Your Score ]
+              Know Your Score
             </button>
           </div>
         </div>
@@ -4189,7 +4322,8 @@
           <h5 class="mono">EXPLORE</h5>
           <ul>
             <li><a href="about.html">About Us</a></li>
-            <li><a href="what-we-do.html">What We Do</a></li><li><a href="campaigns.html">Campaigns</a></li>
+            <li><a href="what-we-do.html">What We Do</a></li>
+            <li><a href="campaigns.html">Campaigns</a></li>
             <li><a href="events.html">Events</a></li>
             <li><a href="gallery.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
@@ -5427,36 +5561,86 @@
         /* ---------- payment via Razorpay ---------- */
         async function startPayment(d) {
           if (DEMO_MODE) {
-            return window.openRazorpayDemo(d.amount, d.name, d.email || d.phone);
+            return window.openRazorpayDemo(
+              d.amount,
+              d.name,
+              d.email || d.phone,
+            );
           }
           const orderRes = await fetch("/api/create-order", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ amount: d.amount, name: d.name, email: d.email, phone: d.phone, pan: d.pan }),
+            body: JSON.stringify({
+              amount: d.amount,
+              name: d.name,
+              email: d.email,
+              phone: d.phone,
+              pan: d.pan,
+            }),
           });
-          if (!orderRes.ok) { const err = await orderRes.json().catch(() => ({})); throw new Error(err.error || "Could not create order."); }
+          if (!orderRes.ok) {
+            const err = await orderRes.json().catch(() => ({}));
+            throw new Error(err.error || "Could not create order.");
+          }
           const order = await orderRes.json();
           return new Promise((resolve, reject) => {
             const options = {
-              key: order.key_id, amount: order.amount, currency: order.currency, order_id: order.id,
-              name: "Earthmai Foundation", description: "Donation to Earthmai Foundation", image: "Assets%20Folder/logo.png",
+              key: order.key_id,
+              amount: order.amount,
+              currency: order.currency,
+              order_id: order.id,
+              name: "Earthmai Foundation",
+              description: "Donation to Earthmai Foundation",
+              image: "Assets%20Folder/logo.png",
               prefill: { name: d.name, email: d.email, contact: d.phone },
-              notes: { pan: d.pan || "" }, theme: { color: "#e5841f" }, method: { upi: true, card: true, netbanking: true, wallet: true, paylater: false, emi: false },
+              notes: { pan: d.pan || "" },
+              theme: { color: "#e5841f" },
+              method: {
+                upi: true,
+                card: true,
+                netbanking: true,
+                wallet: true,
+                paylater: false,
+                emi: false,
+              },
               handler: async function (response) {
                 try {
                   const verifyRes = await fetch("/api/verify-payment", {
-                    method: "POST", headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature }),
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      razorpay_order_id: response.razorpay_order_id,
+                      razorpay_payment_id: response.razorpay_payment_id,
+                      razorpay_signature: response.razorpay_signature,
+                    }),
                   });
                   const result = await verifyRes.json();
-                  if (result.success) resolve({ id: result.payment_id, demo: false });
-                  else reject(new Error(result.error || "Payment verification failed."));
-                } catch (err) { reject(new Error("Payment verification failed. Please contact us.")); }
+                  if (result.success)
+                    resolve({ id: result.payment_id, demo: false });
+                  else
+                    reject(
+                      new Error(result.error || "Payment verification failed."),
+                    );
+                } catch (err) {
+                  reject(
+                    new Error(
+                      "Payment verification failed. Please contact us.",
+                    ),
+                  );
+                }
               },
-              modal: { ondismiss: function () { reject(new Error("Payment was cancelled.")); } },
+              modal: {
+                ondismiss: function () {
+                  reject(new Error("Payment was cancelled."));
+                },
+              },
             };
             const rzp = new Razorpay(options);
-            rzp.on("payment.failed", function (response) { reject(new Error(response.error.description || "Payment failed.")); });
+            rzp.on("payment.failed", function (response) {
+              reject(
+                new Error(response.error.description || "Payment failed."),
+              );
+            });
             rzp.open();
           });
         }

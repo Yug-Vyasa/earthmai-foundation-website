@@ -194,6 +194,7 @@ body[data-page="get-involved"] .frame p {
 @keyframes fxDrop { from { opacity: 0; transform: translateY(-6px); } }
 
 .logo-badge { transition: transform 0.55s var(--fx-spring), box-shadow 0.3s, border-color 0.3s; }
+.site-header .logo-badge { flex: none; } /* logo sits at the far left of the header; never let it squash */
 .logo-badge:hover { transform: rotate(-10deg) scale(1.08); border-color: #cdbf9d; box-shadow: 0 10px 20px -12px rgba(14, 58, 75, 0.6); }
 
 .icon-btn {
@@ -548,9 +549,7 @@ body[data-page="faq"] .pts div { border-radius: 10px; }
 
   /* get involved */
   .cause:hover { box-shadow: inset 0 0 0 1px rgba(14, 58, 75, 0.06); }
-  body[data-page="get-involved"] .badge:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--teal); }
-  body[data-page="get-involved"] .badge.g:hover { box-shadow: 5px 5px 0 var(--green); }
-  body[data-page="get-involved"] .badge.o:hover { box-shadow: 5px 5px 0 var(--orange); }
+  body[data-page="get-involved"] .badge:hover { transform: translateY(-2px); box-shadow: var(--fx-sh-2); }
   .fs:hover { transform: translateY(-3px); }
 
   /* volunteer */
