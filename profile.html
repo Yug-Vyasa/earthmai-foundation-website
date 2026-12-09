@@ -254,8 +254,8 @@
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-    /* ---------- Close button: compact pill, aligned with the cards, stays at the top while scrolling ---------- */
-    .topbar { position: sticky; top: 0; z-index: 30; width: min(1088px, 100% - 48px); margin: 0 auto; padding-top: 20px; pointer-events: none; }
+    /* ---------- Close button: round icon, right-aligned with the cards, scrolls away with the page ---------- */
+    .topbar { position: static; display: flex; justify-content: flex-end; width: min(1088px, 100% - 48px); margin: 0 auto; padding-top: 20px; }
     .close-x {
       position: static; pointer-events: auto;
       display: inline-flex; align-items: center; justify-content: center;

@@ -617,12 +617,6 @@ img, video, iframe, svg { max-width: 100%; }
 
 .btn-donate { white-space: nowrap; }
 
-/* profile: on phones the floating "Close" button scrolls away with the page
-   instead of sitting on top of the content */
-@media (max-width: 640px) {
-  body[data-page="profile"] .close-x { position: absolute; }
-}
-
 @media (max-width: 1024px) {
   .header-inner { gap: 14px; }
   .header-actions { gap: 10px; }
