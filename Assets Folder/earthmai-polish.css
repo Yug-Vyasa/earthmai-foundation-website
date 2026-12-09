@@ -696,11 +696,16 @@ img, video, iframe, svg { max-width: 100%; }
    4b. RESPONSIVE LAYOUT FIXES — page-level glitches found on phones/tablets
    -------------------------------------------------------------------------- */
 
-/* menu: once it drops to two columns, every label lines up on the left and
-   the third group (Showcase, Reports, FAQ's, Campaigns) uses the same two
-   columns instead of a lone stacked list */
+/* menu: every label sits right beside its icon, in all three columns
+   (the first two columns used to centre their labels in the leftover space) */
+.m-txt, .special .m-txt { text-align: left; }
+@media (min-width: 601px) {
+  .special .m-txt { font-size: 22px; }   /* same size as the other two columns */
+}
+
+/* menu: once it drops to two columns, the third group (Showcase, Reports,
+   FAQ's, Campaigns) uses the same two columns instead of a lone stacked list */
 @media (max-width: 1024px) {
-  .m-txt, .special .m-txt { text-align: left; }
   .menu-col.special ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
   .menu-state { white-space: nowrap; }
 }
