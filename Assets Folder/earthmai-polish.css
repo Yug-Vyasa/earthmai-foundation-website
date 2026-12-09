@@ -692,6 +692,71 @@ img, video, iframe, svg { max-width: 100%; }
   .btn-donate svg { display: none; }
 }
 
+/* --------------------------------------------------------------------------
+   4b. RESPONSIVE LAYOUT FIXES — page-level glitches found on phones/tablets
+   -------------------------------------------------------------------------- */
+
+/* menu: once it drops to two columns, every label lines up on the left and
+   the third group (Showcase, Reports, FAQ's, Campaigns) uses the same two
+   columns instead of a lone stacked list */
+@media (max-width: 1024px) {
+  .m-txt, .special .m-txt { text-align: left; }
+  .menu-col.special ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .menu-state { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .menu-col.special ul { grid-template-columns: 1fr; }
+}
+
+/* about: the animated counter inside each stat inherited the 13px muted label
+   style, so "140+" showed as a tiny grey number beside a large "+" */
+.mini-stats b .count { font-size: inherit; color: inherit; }
+
+/* about: the four pillar chips wrapped 1 / 2 / 1 — keep them a tidy 2 × 2 */
+@media (max-width: 900px) {
+  .pillar-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+  .pillar-mini .pm { min-width: 0; }
+}
+@media (max-width: 600px) {
+  .pillar-mini { gap: 10px; }
+  .pillar-mini .pm { padding: 10px 12px; gap: 10px; }
+  .pillar-mini .pm b { font-size: 13.5px; }
+}
+
+/* contact: the email address broke mid-word ("...gmail.co / m") */
+@media (max-width: 600px) {
+  .ci-mail a { font-size: clamp(15px, 4.6vw, 21px); word-break: normal; overflow-wrap: anywhere; }
+}
+
+/* gallery: wrapped filter tabs started their second row with a stray divider */
+@media (max-width: 600px) {
+  .gl-tabs { gap: 6px; margin: 28px 0 22px; }
+  .gl-tab + .gl-tab::before { display: none; }
+  .gl-tab { border: 1px solid #e4d8bd; border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+}
+
+/* faq: question text used only part of the row; category headers were cramped */
+.qa summary h4 { flex: 1; min-width: 0; }
+@media (max-width: 600px) {
+  .qa summary { padding: 16px 44px 16px 16px; gap: 10px; }
+  .qa summary::after { right: 18px; }
+  .qa summary h4 { font-size: 15.5px; }
+  .cat-head { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; column-gap: 12px; row-gap: 4px; }
+  .cat-head i { margin-top: 3px; }
+  .cat-head span { grid-column: 2; }
+  .help-line { flex-direction: column; gap: 6px; }
+  .help-line > span[aria-hidden="true"] { display: none; }
+}
+
+/* events: keep the month title on one line between the arrows; on phones the
+   "Today" button moves to its own row so the title has room */
+@media (max-width: 640px) {
+  .cal-title { white-space: nowrap; font-size: 14px; letter-spacing: 0; }
+}
+@media (max-width: 480px) {
+  .cal-today { order: 4; flex: 1 0 100%; }
+}
+
 /* ==========================================================================
    5. MENU OPEN / CLOSE — "line + curtain" sequence (modelled on vintage.agency)
    open : a line draws across under the header → it drops to the bottom of the
